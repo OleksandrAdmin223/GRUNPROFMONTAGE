@@ -30,9 +30,10 @@ a{text-decoration:none}
 #introScreen.leaving #introBrand{opacity:0;transition:opacity .12s linear}
 @keyframes introNameAppear{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes introCheckDraw{to{stroke-dashoffset:0}}
+
 @media(max-width:600px){
  #introBrand{gap:8px}
- #introName{font-size:clamp(20px,5.7vw,38px);letter-spacing:0}
+ #introName{font-size:clamp(23px,6.2vw,40px);font-weight:900;letter-spacing:0;-webkit-text-stroke:.45px currentColor}
  #introMark{width:44px;height:44px;border-width:3px;border-radius:7px}
  #introMark path{stroke-width:8}
 }
@@ -151,7 +152,7 @@ footer strong{color:white}
 section{padding:75px 0}
 .hero{min-height:680px}
 .brand-lockup{min-height:90px;width:100%;gap:8px}
-.hero-logo{font-size:clamp(20px,5.7vw,38px);letter-spacing:0}
+.hero-logo{font-size:clamp(23px,6.2vw,40px);font-weight:900;letter-spacing:0;-webkit-text-stroke:.45px currentColor}
 .brand-mark{width:44px;height:44px;border-width:3px;border-radius:7px}
 .brand-mark path{stroke-width:8}
 .grid3,.grid2,.gallery-grid,.about-grid,.row{grid-template-columns:1fr}
