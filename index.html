@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="pl">
 <head>
@@ -9,1050 +8,344 @@
 <title>GRUNPROFMONTAGE | Profesjonalne usługi</title>
 
 <style>
-:root{
- --navy:#0b1c31;
- --navy2:#153c65;
- --blue:#287bd0;
- --bright:#62b0ff;
- --light:#f3f7fc;
- --ink:#14283e;
-}
-
+:root{--navy:#0b1c31;--navy2:#153c65;--blue:#287bd0;--bright:#62b0ff;--light:#f3f7fc;--ink:#14283e}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:85px}
 body{font-family:Arial,sans-serif;background:var(--light);color:var(--ink);overflow-x:hidden}
 a{text-decoration:none}
 .container{width:min(1160px,90%);margin:auto}
 
-/* LOGO */
-
-.logo-lockup{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:10px;
- white-space:nowrap;
+/* INTRO LOADER */
+#introScreen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;visibility:visible;pointer-events:auto}
+#introScreen::before{content:"";position:absolute;inset:0;background:#fff;opacity:1;transition:opacity .9s ease;z-index:0}
+#introBrand{position:absolute;z-index:1;display:flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap;transform-origin:top left;will-change:transform,opacity}
+#introName{font-size:clamp(30px,5.7vw,68px);font-weight:900;letter-spacing:clamp(0px,.25vw,2px);color:var(--navy);opacity:0;animation:introNameAppear .9s .15s cubic-bezier(.2,.8,.2,1) forwards}
+#introName .logo-blue{color:var(--blue)}
+#introMark{order:-1;width:clamp(62px,6.2vw,76px);height:clamp(62px,6.2vw,76px);flex:0 0 auto;border:4px solid #cbd3dc;border-radius:8px;display:grid;place-items:center;background:transparent;opacity:0;transform:scale(.88);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1),border-color .8s ease}
+#introMark svg{width:78%;height:78%;overflow:visible}
+#introMark path{fill:none;stroke:#aeb8c4;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:42;stroke-dashoffset:42;transition:stroke .8s ease}
+#introMark.show{opacity:1;transform:scale(1);border-color:var(--bright)}
+#introMark.show path{stroke:var(--blue);animation:introCheckDraw .75s .12s ease forwards}
+#introScreen.leaving::before{opacity:0}
+#introScreen.leaving #introBrand{opacity:0;transition:opacity .12s linear}
+@keyframes introNameAppear{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes introCheckDraw{to{stroke-dashoffset:0}}
+@media(max-width:600px){
+ #introBrand{gap:8px}
+ #introName{font-size:clamp(20px,5.7vw,38px);letter-spacing:0}
+ #introMark{width:44px;height:44px;border-width:3px;border-radius:7px}
+ #introMark path{stroke-width:8}
 }
+@media(prefers-reduced-motion:reduce){#introScreen{display:none!important}}
 
-.logo-mark{
- width:.62em;
- height:.62em;
- flex:0 0 .62em;
- border:3px solid var(--bright);
- border-radius:5px;
- display:grid;
- place-items:center;
-}
-
-.logo-mark svg{width:82%;height:82%;overflow:visible}
-
-.logo-mark path{
- fill:none;
- stroke:var(--bright);
- stroke-width:13;
- stroke-linecap:round;
- stroke-linejoin:round;
-}
-
-.logo-name{
- font-size:1em;
- font-weight:900;
- letter-spacing:clamp(0px,.25vw,2px);
- white-space:nowrap;
-}
-
-.logo-blue{
- color:white;
- transition:color 1.2s ease;
-}
-
-.logo-blue.blue-active{color:var(--bright)}
-
-/* INTRO */
-
-#introScreen{
- position:fixed;
- inset:0;
- z-index:9999;
- background:white;
- display:flex;
- align-items:center;
- justify-content:center;
- opacity:1;
- visibility:visible;
-}
-
-#introBrand{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:10px;
- white-space:nowrap;
- font-size:clamp(23px,5.2vw,59px);
-}
-
-#introName{
- font-size:1em;
- font-weight:900;
- letter-spacing:clamp(0px,.25vw,2px);
- color:var(--navy);
- opacity:0;
- animation:introNameAppear .8s .15s ease forwards;
-}
-
-#introName .logo-blue{color:var(--navy)}
-#introName .logo-blue.blue-active{color:var(--blue)}
-
-#introMark{
- order:-1;
- width:.62em;
- height:.62em;
- flex:0 0 .62em;
- border:3px solid #d5e0ec;
- border-radius:5px;
- display:grid;
- place-items:center;
- opacity:0;
- transform:scale(.75);
- transition:opacity .4s ease,transform .5s ease,border-color .4s ease;
-}
-
-#introMark svg{width:82%;height:82%;overflow:visible}
-
-#introMark path{
- fill:none;
- stroke:var(--blue);
- stroke-width:13;
- stroke-linecap:round;
- stroke-linejoin:round;
- stroke-dasharray:42;
- stroke-dashoffset:42;
-}
-
-#introMark.show{
- opacity:1;
- transform:scale(1);
- border-color:var(--blue);
-}
-
-#introMark.show path{
- animation:introCheckDraw .7s .1s ease forwards;
-}
-
-#introScreen.leaving{
- animation:introScreenFade .85s ease forwards;
- pointer-events:none;
-}
-
-@keyframes introNameAppear{
- from{opacity:0;transform:scale(1.04)}
- to{opacity:1;transform:scale(1)}
-}
-
-@keyframes introCheckDraw{
- to{stroke-dashoffset:0}
-}
-
-@keyframes introScreenFade{
- to{opacity:0;visibility:hidden}
-}
-
-/* HEADER */
-
-header{
- position:fixed;
- top:0;
- width:100%;
- z-index:10;
- background:#0b1c31f5;
- backdrop-filter:blur(12px);
- border-bottom:1px solid #ffffff18;
-}
-
-nav{
- min-height:76px;
- display:flex;
- align-items:center;
- justify-content:space-between;
-}
-
-.nav-logo{
- color:white;
- font-size:19px;
- font-weight:900;
- letter-spacing:1px;
-}
-
+header{position:fixed;top:0;width:100%;z-index:10;background:#0b1c31f5;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff18}
+nav{min-height:76px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{color:white;font-size:19px;font-weight:900;letter-spacing:1px}
 .nav-logo span{color:var(--bright)}
-
-.nav-links{
- display:flex;
- align-items:center;
- gap:24px;
-}
-
-.nav-links a{
- color:#dce8f5;
- font-size:13px;
- font-weight:bold;
-}
-
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{color:#dce8f5;font-size:13px;font-weight:bold}
 .nav-links a:hover{color:var(--bright)}
+.nav-contact{background:var(--blue);padding:12px 18px;border-radius:6px}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:28px}
 
-.nav-contact{
- background:var(--blue);
- padding:12px 18px;
- border-radius:6px;
-}
-
-.menu-btn{
- display:none;
- background:none;
- border:0;
- color:white;
- font-size:28px;
- cursor:pointer;
-}
-
-/* HERO */
-
-.hero{
- min-height:750px;
- padding:125px 0 70px;
- display:flex;
- align-items:center;
- color:white;
- background:
- linear-gradient(90deg,#071628f2,#071628a8),
- url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1900&q=85")
- center/cover;
-}
-
-.hero-content{
- text-align:center;
- width:min(1000px,94%);
- margin:auto;
-}
-
-.brand-lockup{
- width:min(100%,1000px);
- min-height:100px;
- margin:0 auto 15px;
- display:flex;
- align-items:center;
- justify-content:center;
- gap:10px;
-}
-
-.hero-logo{
- font-size:clamp(25px,5.2vw,59px);
- font-weight:900;
- letter-spacing:clamp(0px,.25vw,2px);
- text-shadow:0 4px 18px #061426;
- white-space:nowrap;
-}
-
-.brand-mark{
- order:-1;
- width:.62em;
- height:.62em;
- flex:0 0 .62em;
- border:3px solid var(--bright);
- border-radius:5px;
- display:grid;
- place-items:center;
-}
-
-.brand-mark svg{width:82%;height:82%;overflow:visible}
-
-.brand-mark path{
- fill:none;
- stroke:var(--bright);
- stroke-width:13;
- stroke-linecap:round;
- stroke-linejoin:round;
-}
-
-.hero h1{
- font-size:clamp(22px,4vw,35px);
- margin:8px 0 15px;
- letter-spacing:1px;
-}
-
-.hero p{
- color:#c6d5e7;
- max-width:700px;
- margin:18px auto;
- line-height:1.9;
-}
-
-.hero-buttons{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:15px;
- margin-top:30px;
-}
-
-.btn{
- display:inline-block;
- padding:16px 27px;
- border-radius:6px;
- font-weight:800;
- transition:.3s;
-}
-
+.hero{min-height:750px;padding:125px 0 70px;display:flex;align-items:center;color:white;background:linear-gradient(90deg,#071628f2,#071628a8),url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1900&q=85") center/cover}
+.hero-content{text-align:center;width:min(1000px,94%);margin:auto}
+.brand-lockup{position:relative;width:min(940px,100%);min-height:115px;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;gap:12px;opacity:0}
+.brand-lockup.logo-ready{opacity:1}
+.hero-logo{position:relative;z-index:2;white-space:nowrap;padding:0;font-size:clamp(30px,5.7vw,68px);font-weight:900;letter-spacing:clamp(0px,.25vw,2px);text-shadow:0 4px 18px #061426}
+.hero-logo .logo-blue{color:var(--bright)}
+.brand-mark{order:-1;width:clamp(62px,6.2vw,76px);height:clamp(62px,6.2vw,76px);flex:0 0 auto;border:4px solid var(--bright);border-radius:8px;display:grid;place-items:center;background:transparent;box-shadow:0 5px 18px #06142630}
+.brand-mark svg{width:78%;height:78%;overflow:visible}
+.brand-mark path{fill:none;stroke:var(--blue);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.hero h1{font-size:clamp(22px,4vw,35px);margin:8px 0 15px;letter-spacing:1px}
+.hero p{color:#c6d5e7;max-width:700px;margin:18px auto;line-height:1.9}
+.hero-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;margin-top:30px}
+.btn{display:inline-block;padding:16px 27px;border-radius:6px;font-weight:800;transition:.3s}
 .primary{background:var(--blue);color:white}
 .outline{border:1px solid #ffffff80;color:white}
+.btn:hover{transform:translateY(-4px);background:white;color:var(--navy)}
+.hero-small{margin-top:40px;color:#b8cce2;font-size:12px;letter-spacing:2px}
 
-.btn:hover{
- transform:translateY(-4px);
- background:white;
- color:var(--navy);
-}
-
-.hero-small{
- margin-top:40px;
- color:#b8cce2;
- font-size:12px;
- letter-spacing:2px;
-}
-
-/* SECTIONS */
+@keyframes fade{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeLogo{from{opacity:0}to{opacity:1}}
 
 section{padding:100px 0}
-
-.heading{
- text-align:center;
- margin-bottom:50px;
-}
-
-.tag{
- color:var(--blue);
- font-size:11px;
- font-weight:800;
- letter-spacing:3px;
-}
-
-.heading h2{
- font-size:clamp(28px,4vw,43px);
- margin:15px 0;
- color:var(--navy);
-}
-
-.heading p{
- max-width:680px;
- margin:auto;
- color:#718198;
- line-height:1.8;
-}
-
-/* WHY US */
+.heading{text-align:center;margin-bottom:50px}
+.tag{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:3px}
+.heading h2{font-size:clamp(28px,4vw,43px);margin:15px 0;color:var(--navy)}
+.heading p{max-width:680px;margin:auto;color:#718198;line-height:1.8}
 
 .why,.about{background:white}
-
-.grid3{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:22px;
-}
-
-.why-card{
- padding:30px 26px;
- border:1px solid #e4edf6;
- border-radius:12px;
- transition:.3s;
-}
-
-.why-card:hover,.service:hover{
- transform:translateY(-7px);
- box-shadow:0 15px 35px #10284418;
-}
-
-.ico{
- width:50px;
- height:50px;
- display:grid;
- place-items:center;
- background:#e8f3ff;
- color:var(--blue);
- border-radius:10px;
- font-size:25px;
- margin-bottom:18px;
-}
-
-.why-card h3{
- margin-bottom:12px;
- color:var(--navy);
-}
-
-.why-card p,.service p{
- color:#75859a;
- line-height:1.8;
- font-size:14px;
-}
-
-/* SERVICES */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.why-card{padding:30px 26px;border:1px solid #e4edf6;border-radius:12px;transition:.3s}
+.why-card:hover,.service:hover{transform:translateY(-7px);box-shadow:0 15px 35px #10284418}
+.ico{width:50px;height:50px;display:grid;place-items:center;background:#e8f3ff;color:var(--blue);border-radius:10px;font-size:25px;margin-bottom:18px}
+.why-card h3{margin-bottom:12px;color:var(--navy)}
+.why-card p,.service p{color:#75859a;line-height:1.8;font-size:14px}
 
 .services,.gallery{background:#f0f5fb}
-
-.grid2{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:24px;
-}
-
-.service{
- background:white;
- border-radius:12px;
- overflow:hidden;
- transition:.3s;
-}
-
-.service img{
- width:100%;
- height:245px;
- object-fit:cover;
- display:block;
-}
-
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.service{background:white;border-radius:12px;overflow:hidden;transition:.3s}
+.service img{width:100%;height:245px;object-fit:cover;display:block}
 .service-info{padding:26px}
+.service h3{font-size:23px;margin-bottom:12px;color:var(--navy)}
 
-.service h3{
- font-size:23px;
- margin-bottom:12px;
- color:var(--navy);
-}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about img{width:100%;height:430px;object-fit:cover;border-radius:12px}
+.about h2{font-size:clamp(29px,4vw,43px);color:var(--navy);margin:15px 0 22px}
+.about p{color:#718198;line-height:2;margin-bottom:15px}
 
-/* ABOUT */
-
-.about-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:55px;
- align-items:center;
-}
-
-.about img{
- width:100%;
- height:430px;
- object-fit:cover;
- border-radius:12px;
-}
-
-.about h2{
- font-size:clamp(29px,4vw,43px);
- color:var(--navy);
- margin:15px 0 22px;
-}
-
-.about p{
- color:#718198;
- line-height:2;
- margin-bottom:15px;
-}
-
-/* GALLERY */
-
-.gallery-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:17px;
-}
-
-.gallery-item{
- height:265px;
- overflow:hidden;
- border-radius:10px;
-}
-
-.gallery-item img{
- width:100%;
- height:100%;
- object-fit:cover;
- transition:.5s;
-}
-
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.gallery-item{height:265px;overflow:hidden;border-radius:10px}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:.5s}
 .gallery-item:hover img{transform:scale(1.08)}
 
-/* CONTACT */
-
-.contact{
- background:linear-gradient(130deg,var(--navy),var(--navy2));
- color:white;
-}
-
+.contact{background:linear-gradient(130deg,var(--navy),var(--navy2));color:white}
 .contact .heading h2{color:white}
 .contact .heading p{color:#b6c8dd}
 .contact .tag{color:var(--bright)}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:38px;align-items:start}
+.contact-info h3{font-size:25px;margin-bottom:20px}
+.contact-info>p{color:#b8c9dc;line-height:1.8;margin-bottom:25px}
+.line{background:#ffffff0d;border:1px solid #ffffff15;border-radius:9px;padding:18px;margin-bottom:13px}
+.line small{color:#8ebff0;display:block;margin-bottom:8px}
+.line a,.line span{color:white;word-break:break-word}
 
-.contact-grid{
- display:grid;
- grid-template-columns:.8fr 1.2fr;
- gap:38px;
- align-items:start;
-}
-
-.contact-info h3{
- font-size:25px;
- margin-bottom:20px;
-}
-
-.contact-info>p{
- color:#b8c9dc;
- line-height:1.8;
- margin-bottom:25px;
-}
-
-.line{
- background:#ffffff0d;
- border:1px solid #ffffff15;
- border-radius:9px;
- padding:18px;
- margin-bottom:13px;
-}
-
-.line small{
- color:#8ebff0;
- display:block;
- margin-bottom:8px;
-}
-
-.line a,.line span{
- color:white;
- word-break:break-word;
-}
-
-/* FORM */
-
-form{
- background:white;
- color:var(--ink);
- padding:32px;
- border-radius:12px;
-}
-
-form h3{
- font-size:25px;
- color:var(--navy);
- margin-bottom:8px;
-}
-
-.sub{
- color:#8290a1;
- font-size:13px;
- margin-bottom:24px;
-}
-
-.row{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:14px;
-}
-
+form{background:white;color:var(--ink);padding:32px;border-radius:12px}
+form h3{font-size:25px;color:var(--navy);margin-bottom:8px}
+.sub{color:#8290a1;font-size:13px;margin-bottom:24px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{margin-bottom:16px}
-
-.field label{
- display:block;
- font-size:13px;
- font-weight:bold;
- margin-bottom:8px;
-}
-
-.field input,.field textarea,.field select{
- width:100%;
- padding:14px;
- border:1px solid #dce5ef;
- background:#f8fafc;
- border-radius:6px;
- outline:none;
- color:var(--ink);
-}
-
-.field input:focus,.field textarea:focus,.field select:focus{
- border-color:var(--blue);
- background:white;
-}
-
-.field textarea{
- min-height:125px;
- resize:vertical;
-}
-
-.consent{
- display:flex;
- gap:9px;
- align-items:flex-start;
- color:#718198;
- font-size:12px;
- line-height:1.6;
- margin:17px 0;
-}
-
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:8px}
+.field input,.field textarea,.field select{width:100%;padding:14px;border:1px solid #dce5ef;background:#f8fafc;border-radius:6px;outline:none;color:var(--ink)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);background:white}
+.field textarea{min-height:125px;resize:vertical}
+.consent{display:flex;gap:9px;align-items:flex-start;color:#718198;font-size:12px;line-height:1.6;margin:17px 0}
 .consent input{margin-top:3px}
+.submit{width:100%;padding:16px;border:0;border-radius:6px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;transition:.2s}
+.submit:disabled{opacity:.6;cursor:wait}
+.honeypot{position:absolute;left:-9999px}
 
-.submit{
- width:100%;
- padding:16px;
- border:0;
- border-radius:6px;
- background:var(--blue);
- color:white;
- font-weight:bold;
- cursor:pointer;
- transition:.2s;
-}
+.form-message{display:none;padding:15px;margin-bottom:18px;border-radius:7px;font-size:14px;line-height:1.6}
+.form-message.success{display:block;background:#e7f8ed;color:#176b35;border:1px solid #b8e6c6}
+.form-message.error{display:block;background:#fff0f0;color:#a32121;border:1px solid #f0c2c2}
 
-.submit:hover{background:var(--navy2)}
-
-.submit:disabled{
- opacity:.6;
- cursor:wait;
-}
-
-.form-message{
- display:none;
- padding:15px;
- margin-bottom:18px;
- border-radius:7px;
- font-size:14px;
- line-height:1.6;
-}
-
-.form-message.success{
- display:block;
- background:#e7f8ed;
- color:#176b35;
- border:1px solid #b8e6c6;
-}
-
-.form-message.error{
- display:block;
- background:#fff0f0;
- color:#a32121;
- border:1px solid #f0c2c2;
-}
-
-.honeypot{
- position:absolute;
- left:-9999px;
-}
-
-/* FOOTER */
-
-footer{
- background:#071526;
- padding:32px 0;
- text-align:center;
- color:#8fa3ba;
- font-size:13px;
- line-height:2;
-}
-
+footer{background:#071526;padding:32px 0;text-align:center;color:#8fa3ba;font-size:13px;line-height:2}
 footer strong{color:white}
 
-/* SCROLL ANIMATIONS */
-
-.reveal,.left,.right{
- opacity:0;
- transition:opacity .8s,transform .8s;
-}
-
+.reveal,.left,.right{opacity:0;transition:opacity .8s,transform .8s}
 .reveal{transform:translateY(40px)}
 .left{transform:translateX(-45px)}
 .right{transform:translateX(45px)}
-
-.visible{
- opacity:1;
- transform:translate(0);
-}
-
-/* TABLET */
+.visible{opacity:1;transform:translate(0)}
 
 @media(max-width:850px){
- .menu-btn{display:block}
-
- .nav-links{
-  display:none;
-  position:absolute;
-  top:76px;
-  left:0;
-  width:100%;
-  background:var(--navy);
-  padding:24px;
-  flex-direction:column;
-  gap:22px;
- }
-
- .nav-links.open{display:flex}
- .grid3{grid-template-columns:repeat(2,1fr)}
- .contact-grid{grid-template-columns:1fr}
+.menu-btn{display:block}
+.nav-links{display:none;position:absolute;top:76px;left:0;width:100%;background:var(--navy);padding:24px;flex-direction:column;gap:22px}
+.nav-links.open{display:flex}
+.grid3{grid-template-columns:repeat(2,1fr)}
+.contact-grid{grid-template-columns:1fr}
 }
-
-/* MOBILE */
 
 @media(max-width:600px){
- section{padding:75px 0}
- .hero{min-height:680px}
-
- .brand-lockup{
-  min-height:75px;
-  width:100%;
-  gap:7px;
- }
-
- .hero-logo{
-  font-size:clamp(18px,5.5vw,32px);
-  letter-spacing:0;
- }
-
- .brand-mark{
-  border-width:2.5px;
-  border-radius:4px;
- }
-
- #introBrand{gap:7px}
-
- #introName{
-  font-size:clamp(18px,5.5vw,32px);
-  letter-spacing:0;
- }
-
- #introMark{
-  border-width:2.5px;
-  border-radius:4px;
- }
-
- .grid3,.grid2,.gallery-grid,.about-grid,.row{
-  grid-template-columns:1fr;
- }
-
- .gallery-item{height:235px}
- .about img{height:300px}
- form{padding:22px}
-}
-
-@media(prefers-reduced-motion:reduce){
- *{
-  scroll-behavior:auto!important;
-  animation-duration:.01ms!important;
-  transition-duration:.01ms!important;
- }
+section{padding:75px 0}
+.hero{min-height:680px}
+.brand-lockup{min-height:90px;width:100%;gap:8px}
+.hero-logo{font-size:clamp(20px,5.7vw,38px);letter-spacing:0}
+.brand-mark{width:44px;height:44px;border-width:3px;border-radius:7px}
+.brand-mark path{stroke-width:8}
+.grid3,.grid2,.gallery-grid,.about-grid,.row{grid-template-columns:1fr}
+.gallery-item{height:235px}
+.about img{height:300px}
+form{padding:23px}
+.nav-logo{font-size:16px}
 }
 </style>
 </head>
-
 <body>
 
-<!-- INTRO SCREEN -->
-
-<div id="introScreen" aria-label="GRUNPROFMONTAGE">
- <div id="introBrand">
-
-  <div id="introMark">
-   <svg viewBox="0 0 40 40" aria-hidden="true">
-    <path d="M7 21 L16 30 L34 10"/>
-   </svg>
-  </div>
-
-  <div id="introName">
-   GRUNPROF<span class="logo-blue">MONTAGE</span>
-  </div>
-
- </div>
+<div id="introScreen">
+<div id="introBrand">
+<div id="introMark">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<path d="M17 52 L40 75 L84 25"/>
+</svg>
 </div>
-
-<!-- HEADER -->
+<div id="introName">GRUNPROF<span class="logo-blue">MONTAGE</span></div>
+</div>
+</div>
 
 <header>
-<nav class="container">
-
-<a class="nav-logo" href="#home">
- GRUNPROF<span>MONTAGE</span>
-</a>
-
+<div class="container">
+<nav>
+<a href="#home" class="nav-logo">GRUNPROF<span>MONTAGE</span></a>
 <button class="menu-btn" id="menuBtn" aria-label="Otwórz menu" aria-expanded="false">☰</button>
-
 <div class="nav-links" id="navLinks">
- <a href="#home">Start</a>
- <a href="#why">Dlaczego my?</a>
- <a href="#services">Usługi</a>
- <a href="#about">O nas</a>
- <a href="#gallery">Galeria</a>
- <a class="nav-contact" href="#contact">Kontakt</a>
+<a href="#home">START</a>
+<a href="#why">DLACZEGO MY?</a>
+<a href="#services">USŁUGI</a>
+<a href="#about">O NAS</a>
+<a href="#gallery">GALERIA</a>
+<a href="#contact" class="nav-contact">KONTAKT</a>
 </div>
-
 </nav>
+</div>
 </header>
 
 <main>
-
-<!-- HERO -->
-
 <section class="hero" id="home">
 <div class="hero-content">
 
 <div class="brand-lockup" id="brandTarget">
-
- <div class="brand-mark">
-  <svg viewBox="0 0 40 40" aria-hidden="true">
-   <path d="M7 21 L16 30 L34 10"/>
-  </svg>
- </div>
-
- <div class="hero-logo">
-  GRUNPROF<span class="logo-blue">MONTAGE</span>
- </div>
-
+<div class="brand-mark">
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<path d="M17 52 L40 75 L84 25"/>
+</svg>
+</div>
+<div class="hero-logo">GRUNPROF<span class="logo-blue">MONTAGE</span></div>
 </div>
 
-<h1>JAKOŚĆ, KTÓRA MA ZNACZENIE.</h1>
-
-<p>
-Szukasz solidnego wykonawcy? Stawiamy na profesjonalne podejście,
-dokładność i rozwiązania dopasowane do Twoich potrzeb.
-Poznaj ofertę GRUNPROFMONTAGE.
-</p>
-
+<h1>PROFESJONALNY MONTAŻ I USŁUGI</h1>
+<p>Świadczymy usługi montażowe, dostawę towaru, prace hydrauliczne oraz składanie mebli. Działamy na terenie Rzeszowa i okolic.</p>
 <div class="hero-buttons">
- <a href="#services" class="btn primary">POZNAJ NASZE USŁUGI</a>
- <a href="#contact" class="btn outline">WYŚLIJ ZAPYTANIE</a>
+<a href="#contact" class="btn primary">SKONTAKTUJ SIĘ Z NAMI</a>
+<a href="#services" class="btn outline">POZNAJ NASZE USŁUGI</a>
 </div>
-
-<div class="hero-small">
-MONTAŻ • DOSTAWA • HYDRAULIKA • MEBLE
-</div>
+<div class="hero-small">SOLIDNOŚĆ • DOKŁADNOŚĆ • TERMINOWOŚĆ</div>
 
 </div>
 </section>
-
-<!-- WHY US -->
 
 <section class="why" id="why">
 <div class="container">
-
 <div class="heading reveal">
- <span class="tag">NASZE ATUTY</span>
- <h2>Dlaczego warto wybrać nas?</h2>
- <p>Dobra współpraca zaczyna się od zrozumienia potrzeb. Stawiamy na jasną komunikację i staranne wykonanie.</p>
+<span class="tag">DLACZEGO WARTO NAS WYBRAĆ</span>
+<h2>Jakość, której możesz zaufać.</h2>
+<p>Stawiamy na dokładność, rzetelność i indywidualne podejście do każdego zlecenia.</p>
 </div>
 
 <div class="grid3">
-
-<article class="why-card reveal">
- <div class="ico">✓</div>
- <h3>Indywidualne podejście</h3>
- <p>Każde zlecenie traktujemy indywidualnie i dopasowujemy zakres usług do potrzeb klienta.</p>
-</article>
-
-<article class="why-card reveal">
- <div class="ico">◆</div>
- <h3>Dokładność</h3>
- <p>Zwracamy uwagę na szczegóły i jakość wykonywanych prac.</p>
-</article>
-
-<article class="why-card reveal">
- <div class="ico">↗</div>
- <h3>Kompleksowa oferta</h3>
- <p>Montaż, dostawa, hydraulika i składanie mebli w jednym miejscu.</p>
-</article>
-
-<article class="why-card reveal">
- <div class="ico">◎</div>
- <h3>Jasna komunikacja</h3>
- <p>Ustalamy szczegóły zlecenia i informujemy o zakresie prac.</p>
-</article>
-
-<article class="why-card reveal">
- <div class="ico">⌂</div>
- <h3>Rzeszów i okolice</h3>
- <p>Zapraszamy do kontaktu w sprawie realizacji usług w regionie.</p>
-</article>
-
-<article class="why-card reveal">
- <div class="ico">✦</div>
- <h3>Zaangażowanie</h3>
- <p>Zależy nam na dobrym kontakcie i satysfakcji klienta.</p>
-</article>
-
+<div class="why-card reveal">
+<div class="ico">✓</div>
+<h3>Dokładność</h3>
+<p>Każde zlecenie wykonujemy starannie, dbając o szczegóły i końcowy efekt.</p>
+</div>
+<div class="why-card reveal">
+<div class="ico">⌚</div>
+<h3>Terminowość</h3>
+<p>Szanujemy Twój czas i staramy się realizować prace zgodnie z ustalonym terminem.</p>
+</div>
+<div class="why-card reveal">
+<div class="ico">◆</div>
+<h3>Profesjonalizm</h3>
+<p>Podchodzimy do każdego zadania odpowiedzialnie i z zaangażowaniem.</p>
+</div>
 </div>
 </div>
 </section>
-
-<!-- SERVICES -->
 
 <section class="services" id="services">
 <div class="container">
-
 <div class="heading reveal">
- <span class="tag">CO OFERUJEMY</span>
- <h2>Nasze usługi</h2>
- <p>Poznaj zakres usług GRUNPROFMONTAGE. Skontaktuj się z nami, aby omówić swój projekt.</p>
+<span class="tag">CO ROBIMY</span>
+<h2>Nasze usługi</h2>
+<p>Oferujemy praktyczne rozwiązania dopasowane do Twoich potrzeb.</p>
 </div>
 
 <div class="grid2">
+<div class="service reveal">
+<img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=85" alt="Usługi montażowe">
+<div class="service-info">
+<h3>Montaż</h3>
+<p>Profesjonalne prace montażowe, instalacje i inne zadania wymagające dokładności oraz doświadczenia.</p>
+</div>
+</div>
 
-<article class="service left">
- <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=85" alt="Prace montażowe">
- <div class="service-info">
-  <h3>Montaż</h3>
-  <p>Usługi montażowe i instalacyjne. Dbamy o staranne wykonanie oraz dopasowanie prac do zlecenia.</p>
- </div>
-</article>
+<div class="service reveal">
+<img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=85" alt="Dostawa towaru">
+<div class="service-info">
+<h3>Dostawa towaru</h3>
+<p>Sprawna i bezpieczna dostawa towarów pod wskazany adres na terenie Rzeszowa i okolic.</p>
+</div>
+</div>
 
-<article class="service right">
- <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=85" alt="Transport i dostawa">
- <div class="service-info">
-  <h3>Dostawa towaru</h3>
-  <p>Dostarczanie towarów pod wskazany adres. Skontaktuj się z nami, aby ustalić szczegóły transportu.</p>
- </div>
-</article>
+<div class="service reveal">
+<img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=85" alt="Prace hydrauliczne">
+<div class="service-info">
+<h3>Hydraulika</h3>
+<p>Pomoc przy pracach hydraulicznych, montażu i podstawowych zadaniach instalacyjnych.</p>
+</div>
+</div>
 
-<article class="service left">
- <img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=900&q=85" alt="Hydraulika">
- <div class="service-info">
-  <h3>Hydraulika</h3>
-  <p>Usługi związane z hydrauliką i wyposażeniem hydraulicznym. Zakres prac ustalamy indywidualnie.</p>
- </div>
-</article>
-
-<article class="service right">
- <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85" alt="Składanie mebli">
- <div class="service-info">
-  <h3>Składanie mebli</h3>
-  <p>Składanie i montaż mebli. Pomagamy w przygotowaniu funkcjonalnej przestrzeni.</p>
- </div>
-</article>
-
+<div class="service reveal">
+<img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=85" alt="Składanie mebli">
+<div class="service-info">
+<h3>Składanie mebli</h3>
+<p>Składanie i montaż mebli do domu, mieszkania oraz biura. Dbamy o stabilność i estetykę wykonania.</p>
+</div>
+</div>
 </div>
 </div>
 </section>
-
-<!-- ABOUT -->
 
 <section class="about" id="about">
-<div class="container about-grid">
-
-<div class="left">
- <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=85" alt="Prace i realizacje">
-</div>
-
+<div class="container">
+<div class="about-grid">
+<img class="left" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85" alt="Przykładowe wnętrze po montażu">
 <div class="right">
- <span class="tag">KIM JESTEŚMY?</span>
-
- <h2>Solidne podejście. Konkretne rozwiązania.</h2>
-
- <p>
- GRUNPROFMONTAGE oferuje usługi skierowane do osób i firm,
- które szukają pomocy w zakresie montażu, dostawy towarów,
- hydrauliki oraz składania mebli.
- </p>
-
- <p>
- Każdy projekt ma swoje wymagania. Dlatego najpierw poznajemy
- potrzeby klienta, a następnie ustalamy szczegóły współpracy.
- </p>
-
- <p>
- Działamy w Rzeszowie i okolicach. Zapraszamy do kontaktu
- i przedstawienia swojego zlecenia.
- </p>
-
- <a href="#contact" class="btn primary">POROZMAWIAJMY O TWOIM ZLECENIU</a>
+<span class="tag">KILKA SŁÓW O NAS</span>
+<h2>Twoje zlecenie. Nasza odpowiedzialność.</h2>
+<p>GRUNPROFMONTAGE to usługi montażowe i techniczne na terenie Rzeszowa oraz okolic. Stawiamy na solidne wykonanie, dobry kontakt i uczciwe podejście do klienta.</p>
+<p>Niezależnie od tego, czy potrzebujesz pomocy przy montażu, dostawie, hydraulice czy składaniu mebli, możesz skontaktować się z nami i przedstawić swoje potrzeby.</p>
+<a href="#contact" class="btn primary">POROZMAWIAJMY O TWOIM ZLECENIU</a>
 </div>
-
+</div>
 </div>
 </section>
-
-<!-- GALLERY -->
 
 <section class="gallery" id="gallery">
 <div class="container">
-
 <div class="heading reveal">
- <span class="tag">NASZA PRACA</span>
- <h2>Galeria usług</h2>
- <p>To przykładowe zdjęcia poglądowe. Później zastąpimy je fotografiami Twoich prawdziwych realizacji.</p>
+<span class="tag">NASZA PRACA</span>
+<h2>Galeria usług</h2>
+<p>To przykładowe zdjęcia poglądowe. Później zastąpimy je fotografiami Twoich prawdziwych realizacji.</p>
 </div>
 
 <div class="gallery-grid">
-
-<div class="gallery-item reveal">
- <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=85" alt="Prace montażowe">
-</div>
-
-<div class="gallery-item reveal">
- <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=85" alt="Prace budowlane">
-</div>
-
-<div class="gallery-item reveal">
- <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=85" alt="Meble">
-</div>
-
-<div class="gallery-item reveal">
- <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85" alt="Wnętrza">
-</div>
-
-<div class="gallery-item reveal">
- <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=85" alt="Montaż">
-</div>
-
-<div class="gallery-item reveal">
- <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=85" alt="Dostawa">
-</div>
-
+<div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=85" alt="Prace montażowe - zdjęcie poglądowe"></div>
+<div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=85" alt="Prace budowlane - zdjęcie poglądowe"></div>
+<div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=85" alt="Meble - zdjęcie poglądowe"></div>
+<div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85" alt="Wnętrza - zdjęcie poglądowe"></div>
+<div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=85" alt="Montaż - zdjęcie poglądowe"></div>
+<div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=85" alt="Dostawa - zdjęcie poglądowe"></div>
 </div>
 </div>
 </section>
-
-<!-- CONTACT -->
 
 <section class="contact" id="contact">
 <div class="container">
 
 <div class="heading reveal">
- <span class="tag">SKONTAKTUJ SIĘ Z NAMI</span>
- <h2>Opowiedz nam o swoim zleceniu.</h2>
- <p>Wypełnij formularz, opisz czego potrzebujesz i prześlij zapytanie. Skontaktujemy się z Tobą.</p>
+<span class="tag">SKONTAKTUJ SIĘ Z NAMI</span>
+<h2>Opowiedz nam o swoim zleceniu.</h2>
+<p>Wypełnij formularz, opisz czego potrzebujesz i prześlij zapytanie. Skontaktujemy się z Tobą.</p>
 </div>
 
 <div class="contact-grid">
 
 <div class="contact-info left">
-
 <h3>Porozmawiajmy!</h3>
+<p>Masz pytania dotyczące usług? Chcesz ustalić szczegóły współpracy? Napisz lub zadzwoń.</p>
 
-<p>
-Masz pytania dotyczące usług? Chcesz ustalić szczegóły współpracy?
-Napisz lub zadzwoń.
-</p>
-
-<div class="line">
- <small>TELEFON</small>
- <a href="tel:+48575808623">+48 575 808 623</a>
+<div class="line"><small>TELEFON</small><a href="tel:+48575808623">+48 575 808 623</a></div>
+<div class="line"><small>ADRES E-MAIL</small><a href="mailto:tw1ks22010222@gmail.com">tw1ks22010222@gmail.com</a></div>
+<div class="line"><small>LOKALIZACJA</small><span>Rzeszów, Polska</span></div>
 </div>
 
-<div class="line">
- <small>ADRES E-MAIL</small>
- <a href="mailto:tw1ks22010222@gmail.com">tw1ks22010222@gmail.com</a>
-</div>
-
-<div class="line">
- <small>LOKALIZACJA</small>
- <span>Rzeszów, Polska</span>
-</div>
-
-</div>
-
-<form id="contactForm"
- action="https://formsubmit.co/ajax/tw1ks22010222@gmail.com"
- method="POST">
+<form id="contactForm" action="https://formsubmit.co/ajax/tw1ks22010222@gmail.com" method="POST" class="right">
 
 <h3>Formularz kontaktowy</h3>
-
-<p class="sub">
-Wypełnij pola poniżej. Pola oznaczone * są wymagane.
-</p>
+<p class="sub">Wypełnij pola poniżej. Pola oznaczone * są wymagane.</p>
 
 <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
 
@@ -1061,54 +354,49 @@ Wypełnij pola poniżej. Pola oznaczone * są wymagane.
 <input type="hidden" name="_captcha" value="false">
 
 <div class="row">
-
 <div class="field">
- <label for="name">Imię i nazwisko *</label>
- <input id="name" name="name" type="text" maxlength="100" placeholder="Jan Kowalski" required>
+<label for="name">Imię i nazwisko *</label>
+<input id="name" name="name" type="text" maxlength="100" placeholder="Jan Kowalski" required>
 </div>
 
 <div class="field">
- <label for="phone">Numer telefonu *</label>
- <input id="phone" name="phone" type="tel" maxlength="30" placeholder="+48 000 000 000" required>
+<label for="phone">Numer telefonu *</label>
+<input id="phone" name="phone" type="tel" maxlength="30" placeholder="+48 000 000 000" required>
 </div>
-
-</div>
-
-<div class="field">
- <label for="email">Adres e-mail *</label>
- <input id="email" name="email" type="email" maxlength="150" placeholder="twoj@email.com" required>
 </div>
 
 <div class="field">
- <label for="service">Rodzaj usługi</label>
-
- <select id="service" name="service">
-  <option>Montaż</option>
-  <option>Dostawa towaru</option>
-  <option>Hydraulika</option>
-  <option>Składanie mebli</option>
-  <option>Inne</option>
- </select>
+<label for="email">Adres e-mail *</label>
+<input id="email" name="email" type="email" maxlength="150" placeholder="twoj@email.com" required>
 </div>
 
 <div class="field">
- <label for="message">Opisz, czego potrzebujesz *</label>
- <textarea id="message" name="message" maxlength="3000" placeholder="Opisz krótko swoje zlecenie..." required></textarea>
+<label for="service">Rodzaj usługi</label>
+<select id="service" name="service">
+<option>Montaż</option>
+<option>Dostawa towaru</option>
+<option>Hydraulika</option>
+<option>Składanie mebli</option>
+<option>Inne</option>
+</select>
+</div>
+
+<div class="field">
+<label for="message">Opisz, czego potrzebujesz *</label>
+<textarea id="message" name="message" maxlength="3000" placeholder="Opisz krótko swoje zlecenie..." required></textarea>
 </div>
 
 <div class="honeypot" aria-hidden="true">
- <label for="website">Nie wypełniaj tego pola</label>
- <input id="website" type="text" name="_honey" tabindex="-1" autocomplete="off">
+<label for="website">Nie wypełniaj tego pola</label>
+<input id="website" type="text" name="_honey" tabindex="-1" autocomplete="off">
 </div>
 
 <label class="consent">
- <input type="checkbox" name="zgoda_na_przetwarzanie_danych" value="Tak" required>
- <span>Wyrażam zgodę na przetwarzanie podanych danych w celu obsługi mojego zapytania. *</span>
+<input type="checkbox" name="zgoda_na_przetwarzanie_danych" value="Tak" required>
+<span>Wyrażam zgodę na przetwarzanie podanych danych w celu obsługi mojego zapytania. *</span>
 </label>
 
-<button class="submit" id="submitButton" type="submit">
- WYŚLIJ ZAPYTANIE →
-</button>
+<button class="submit" id="submitButton" type="submit">WYŚLIJ ZAPYTANIE →</button>
 
 </form>
 </div>
@@ -1117,153 +405,182 @@ Wypełnij pola poniżej. Pola oznaczone * są wymagane.
 
 </main>
 
-<!-- FOOTER -->
-
 <footer>
 <div class="container">
- <strong>GRUNPROFMONTAGE</strong>
- <p>Profesjonalne usługi montażowe i nie tylko.</p>
- <p>Rzeszów, Polska</p>
- <p>© <span id="year"></span> GRUNPROFMONTAGE. Wszelkie prawa zastrzeżone.</p>
+<strong>GRUNPROFMONTAGE</strong>
+<p>Profesjonalne usługi montażowe i nie tylko.</p>
+<p>Rzeszów, Polska</p>
+<p>© <span id="year"></span> GRUNPROFMONTAGE. Wszelkie prawa zastrzeżone.</p>
 </div>
 </footer>
 
 <script>
+// Плавное появление логотипа и перемещение целиком на точное место в hero.
+(() => {
+    const screen = document.getElementById("introScreen");
+    const introBrand = document.getElementById("introBrand");
+    const introMark = document.getElementById("introMark");
+    const target = document.getElementById("brandTarget");
 
-/* INTRO ANIMATION */
+    if (!screen || !introBrand || !introMark || !target) {
+        target?.classList.add("logo-ready");
+        screen?.remove();
+        return;
+    }
 
-const introScreen=document.getElementById("introScreen");
-const introMark=document.getElementById("introMark");
+    const finish = () => {
+        target.classList.add("logo-ready");
+        screen.classList.add("leaving");
+        setTimeout(() => screen.remove(), 950);
+    };
 
-const blueWords=document.querySelectorAll(".logo-blue");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        finish();
+        return;
+    }
 
-window.addEventListener("load",()=>{
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
- setTimeout(()=>{
-  introMark.classList.add("show");
- },450);
+    (async () => {
+        // Название появляется сразу целиком, с плавным проявлением.
+        await wait(850);
 
- setTimeout(()=>{
-  blueWords.forEach(word=>word.classList.add("blue-active"));
- },1200);
+        // Слева появляется серый контур с галочкой. Он плавно становится синим.
+        introMark.classList.add("show");
+        await wait(1050);
 
- setTimeout(()=>{
-  introScreen.classList.add("leaving");
+        // Ждём, пока шрифты и размеры страницы будут окончательно готовы.
+        await document.fonts.ready;
+        const startRect = introBrand.getBoundingClientRect();
+        const heroText = target.querySelector(".hero-logo");
+        const heroMark = target.querySelector(".brand-mark");
 
-  setTimeout(()=>{
-   introScreen.style.display="none";
-  },900);
+        if (!heroText || !heroMark) {
+            finish();
+            return;
+        }
 
- },2600);
+        // Берём границы именно текста и галочки, а не всего широкого hero-блока.
+        // Переносим логотип без растягивания и изменения пропорций.
+        const textRect = heroText.getBoundingClientRect();
+        const markRect = heroMark.getBoundingClientRect();
+        const targetLeft = Math.min(textRect.left, markRect.left);
+        const targetTop = Math.min(textRect.top, markRect.top);
+        const dx = targetLeft - startRect.left;
+        const dy = targetTop - startRect.top;
 
+        const movement = introBrand.animate([
+            { transform: "translate(0px, 0px)" },
+            { transform: `translate(${dx}px, ${dy}px)` }
+        ], {
+            duration: 1450,
+            easing: "cubic-bezier(.2,.72,.22,1)",
+            fill: "forwards"
+        });
+
+        await movement.finished;
+
+        // Логотип в hero проявляется в том же месте. Затем белый фон уходит.
+        finish();
+    })().catch(() => finish());
+})();
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.textContent = open ? "✕" : "☰";
 });
 
-/* MOBILE MENU */
-
-const menuBtn=document.getElementById("menuBtn");
-const navLinks=document.getElementById("navLinks");
-
-menuBtn.addEventListener("click",()=>{
- const open=navLinks.classList.toggle("open");
- menuBtn.setAttribute("aria-expanded",open);
- menuBtn.textContent=open?"✕":"☰";
+document.querySelectorAll(".nav-links a").forEach(a => {
+    a.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+    });
 });
 
-document.querySelectorAll(".nav-links a").forEach(a=>{
- a.addEventListener("click",()=>{
-  navLinks.classList.remove("open");
-  menuBtn.setAttribute("aria-expanded","false");
-  menuBtn.textContent="☰";
- });
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            observer.unobserve(e.target);
+        }
+    });
+}, {threshold: 0.12});
+
+document.querySelectorAll(".reveal,.left,.right").forEach(el => observer.observe(el));
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+
+// FORMULARZ KONTAKTOWY
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+const submitButton = document.getElementById("submitButton");
+
+contactForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!contactForm.reportValidity()) {
+        return;
+    }
+
+    // Blokada wielokrotnego kliknięcia
+    submitButton.disabled = true;
+    submitButton.textContent = "WYSYŁANIE...";
+    formMessage.className = "form-message";
+    formMessage.textContent = "";
+
+    const startTime = Date.now();
+
+    try {
+        const response = await fetch(contactForm.action, {
+            method: "POST",
+            body: new FormData(contactForm),
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        const result = await response.json();
+
+        // Łączny час очікування wynosi minimum 5 sekund
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, 5000 - elapsed);
+
+        await new Promise(resolve => setTimeout(resolve, remaining));
+
+        if (response.ok && result.success) {
+            formMessage.className = "form-message success";
+            formMessage.textContent =
+                "Dziękujemy! Twoja wiadomość została wysłana. Skontaktujemy się z Tobą.";
+
+            contactForm.reset();
+
+        } else {
+            throw new Error(result.message || "Sending failed");
+        }
+
+    } catch (error) {
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, 5000 - elapsed);
+
+        await new Promise(resolve => setTimeout(resolve, remaining));
+
+        formMessage.className = "form-message error";
+        formMessage.textContent =
+            "Wystąpił problem z wysłaniem wiadomości. Sprawdź połączenie i spróbuj ponownie.";
+
+        console.error("FormSubmit error:", error);
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "WYŚLIJ ZAPYTANIE →";
+    }
 });
-
-/* SCROLL ANIMATIONS */
-
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(e=>{
-  if(e.isIntersecting){
-   e.target.classList.add("visible");
-   observer.unobserve(e.target);
-  }
- });
-},{threshold:.12});
-
-document.querySelectorAll(".reveal,.left,.right").forEach(el=>{
- observer.observe(el);
-});
-
-/* CURRENT YEAR */
-
-document.getElementById("year").textContent=new Date().getFullYear();
-
-/* CONTACT FORM */
-
-const contactForm=document.getElementById("contactForm");
-const submitButton=document.getElementById("submitButton");
-const formMessage=document.getElementById("formMessage");
-
-contactForm.addEventListener("submit",async function(event){
-
- event.preventDefault();
-
- if(!contactForm.reportValidity())return;
-
- const startTime=Date.now();
-
- submitButton.disabled=true;
- submitButton.textContent="WYSYŁANIE...";
- formMessage.className="form-message";
- formMessage.textContent="";
-
- try{
-
-  const response=await fetch(contactForm.action,{
-   method:"POST",
-   body:new FormData(contactForm),
-   headers:{
-    "Accept":"application/json"
-   }
-  });
-
-  const result=await response.json();
-
-  const elapsed=Date.now()-startTime;
-  const remaining=Math.max(0,5000-elapsed);
-
-  await new Promise(resolve=>setTimeout(resolve,remaining));
-
-  if(response.ok && result.success){
-
-   formMessage.className="form-message success";
-   formMessage.textContent="Dziękujemy! Twoja wiadomość została wysłana. Skontaktujemy się z Tobą.";
-
-   contactForm.reset();
-
-  }else{
-   throw new Error(result.message || "Sending failed");
-  }
-
- }catch(error){
-
-  const elapsed=Date.now()-startTime;
-  const remaining=Math.max(0,5000-elapsed);
-
-  await new Promise(resolve=>setTimeout(resolve,remaining));
-
-  formMessage.className="form-message error";
-  formMessage.textContent="Wystąpił problem z wysłaniem wiadomości. Sprawdź połączenie i spróbuj ponownie.";
-
-  console.error("FormSubmit error:",error);
-
- }finally{
-
-  submitButton.disabled=false;
-  submitButton.textContent="WYŚLIJ ZAPYTANIE →";
-
- }
-
-});
-
 </script>
 
 </body>
