@@ -157,89 +157,79 @@ section{padding:75px 0}
 .grid3,.grid2,.gallery-grid,.about-grid,.row{grid-template-columns:1fr}
 .gallery-item{height:235px}
 .about img{height:300px}
-form{padding:23px}
-.nav-logo{font-size:16px}
+form{padding:22px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
+
 <body>
 
-<div id="introScreen">
-<div id="introBrand">
-<div id="introMark">
-<svg viewBox="0 0 100 100" aria-hidden="true">
-<path d="M17 52 L40 75 L84 25"/>
-</svg>
-</div>
-<div id="introName">GRUNPROF<span class="logo-blue">MONTAGE</span></div>
-</div>
+<div id="introScreen" aria-label="GRUNPROFMONTAGE">
+  <div id="introBrand">
+    <span id="introName">GRUNPROF<span class="logo-blue">MONTAGE</span></span>
+    <span id="introMark" aria-hidden="true">
+      <svg viewBox="0 0 40 40"><path d="M7 20 L15 28 L32 11"/></svg>
+    </span>
+  </div>
 </div>
 
 <header>
-<div class="container">
-<nav>
-<a href="#home" class="nav-logo">GRUNPROF<span>MONTAGE</span></a>
+<nav class="container">
+<a class="nav-logo" href="#home">GRUNPROF<span>MONTAGE</span></a>
 <button class="menu-btn" id="menuBtn" aria-label="Otwórz menu" aria-expanded="false">☰</button>
 <div class="nav-links" id="navLinks">
-<a href="#home">START</a>
-<a href="#why">DLACZEGO MY?</a>
-<a href="#services">USŁUGI</a>
-<a href="#about">O NAS</a>
-<a href="#gallery">GALERIA</a>
-<a href="#contact" class="nav-contact">KONTAKT</a>
+<a href="#home">Start</a>
+<a href="#why">Dlaczego my?</a>
+<a href="#services">Usługi</a>
+<a href="#about">O nas</a>
+<a href="#gallery">Galeria</a>
+<a class="nav-contact" href="#contact">Kontakt</a>
 </div>
 </nav>
-</div>
 </header>
 
 <main>
+
 <section class="hero" id="home">
 <div class="hero-content">
-
 <div class="brand-lockup" id="brandTarget">
-<div class="brand-mark">
-<svg viewBox="0 0 100 100" aria-hidden="true">
-<path d="M17 52 L40 75 L84 25"/>
-</svg>
-</div>
 <div class="hero-logo">GRUNPROF<span class="logo-blue">MONTAGE</span></div>
+<div class="brand-mark" aria-label="Znak firmowy">
+<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 20 L15 28 L32 11"/></svg>
+</div>
 </div>
 
-<h1>PROFESJONALNY MONTAŻ I USŁUGI</h1>
-<p>Świadczymy usługi montażowe, dostawę towaru, prace hydrauliczne oraz składanie mebli. Działamy na terenie Rzeszowa i okolic.</p>
+<h1>JAKOŚĆ, KTÓRA MA ZNACZENIE.</h1>
+<p>Szukasz solidnego wykonawcy? Stawiamy na profesjonalne podejście, dokładność i rozwiązania dopasowane do Twoich potrzeb. Poznaj ofertę GRUNPROFMONTAGE.</p>
+
 <div class="hero-buttons">
-<a href="#contact" class="btn primary">SKONTAKTUJ SIĘ Z NAMI</a>
-<a href="#services" class="btn outline">POZNAJ NASZE USŁUGI</a>
+<a href="#services" class="btn primary">POZNAJ NASZE USŁUGI</a>
+<a href="#contact" class="btn outline">WYŚLIJ ZAPYTANIE</a>
 </div>
-<div class="hero-small">SOLIDNOŚĆ • DOKŁADNOŚĆ • TERMINOWOŚĆ</div>
 
+<div class="hero-small">MONTAŻ • DOSTAWA • HYDRAULIKA • MEBLE</div>
 </div>
 </section>
 
 <section class="why" id="why">
 <div class="container">
 <div class="heading reveal">
-<span class="tag">DLACZEGO WARTO NAS WYBRAĆ</span>
-<h2>Jakość, której możesz zaufać.</h2>
-<p>Stawiamy na dokładność, rzetelność i indywidualne podejście do każdego zlecenia.</p>
+<span class="tag">NASZE ATUTY</span>
+<h2>Dlaczego warto wybrać nas?</h2>
+<p>Dobra współpraca zaczyna się od zrozumienia potrzeb. Stawiamy na jasną komunikację i staranne wykonanie.</p>
 </div>
 
 <div class="grid3">
-<div class="why-card reveal">
-<div class="ico">✓</div>
-<h3>Dokładność</h3>
-<p>Każde zlecenie wykonujemy starannie, dbając o szczegóły i końcowy efekt.</p>
-</div>
-<div class="why-card reveal">
-<div class="ico">⌚</div>
-<h3>Terminowość</h3>
-<p>Szanujemy Twój czas i staramy się realizować prace zgodnie z ustalonym terminem.</p>
-</div>
-<div class="why-card reveal">
-<div class="ico">◆</div>
-<h3>Profesjonalizm</h3>
-<p>Podchodzimy do każdego zadania odpowiedzialnie i z zaangażowaniem.</p>
-</div>
+<article class="why-card reveal"><div class="ico">✓</div><h3>Indywidualne podejście</h3><p>Każde zlecenie traktujemy indywidualnie i dopasowujemy zakres usług do potrzeb klienta.</p></article>
+<article class="why-card reveal"><div class="ico">◆</div><h3>Dokładność</h3><p>Zwracamy uwagę na szczegóły i jakość wykonywanych prac.</p></article>
+<article class="why-card reveal"><div class="ico">↗</div><h3>Kompleksowa oferta</h3><p>Montaż, dostawa, hydraulika i składanie mebli w jednym miejscu.</p></article>
+<article class="why-card reveal"><div class="ico">◎</div><h3>Jasna komunikacja</h3><p>Ustalamy szczegóły zlecenia i informujemy o zakresie prac.</p></article>
+<article class="why-card reveal"><div class="ico">⌂</div><h3>Rzeszów i okolice</h3><p>Zapraszamy do kontaktu w sprawie realizacji usług w regionie.</p></article>
+<article class="why-card reveal"><div class="ico">✦</div><h3>Zaangażowanie</h3><p>Zależy nam na dobrym kontakcie i satysfakcji klienta.</p></article>
 </div>
 </div>
 </section>
@@ -247,58 +237,48 @@ form{padding:23px}
 <section class="services" id="services">
 <div class="container">
 <div class="heading reveal">
-<span class="tag">CO ROBIMY</span>
+<span class="tag">CO OFERUJEMY</span>
 <h2>Nasze usługi</h2>
-<p>Oferujemy praktyczne rozwiązania dopasowane do Twoich potrzeb.</p>
+<p>Poznaj zakres usług GRUNPROFMONTAGE. Skontaktuj się z nami, aby omówić swój projekt.</p>
 </div>
 
 <div class="grid2">
-<div class="service reveal">
-<img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=85" alt="Usługi montażowe">
-<div class="service-info">
-<h3>Montaż</h3>
-<p>Profesjonalne prace montażowe, instalacje i inne zadania wymagające dokładności oraz doświadczenia.</p>
-</div>
-</div>
+<article class="service left">
+<img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=85" alt="Prace montażowe">
+<div class="service-info"><h3>Montaż</h3><p>Usługi montażowe i instalacyjne. Dbamy o staranne wykonanie oraz dopasowanie prac do zlecenia.</p></div>
+</article>
 
-<div class="service reveal">
-<img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=85" alt="Dostawa towaru">
-<div class="service-info">
-<h3>Dostawa towaru</h3>
-<p>Sprawna i bezpieczna dostawa towarów pod wskazany adres na terenie Rzeszowa i okolic.</p>
-</div>
-</div>
+<article class="service right">
+<img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=85" alt="Transport i dostawa">
+<div class="service-info"><h3>Dostawa towaru</h3><p>Dostarczanie towarów pod wskazany adres. Skontaktuj się z nami, aby ustalić szczegóły transportu.</p></div>
+</article>
 
-<div class="service reveal">
-<img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=85" alt="Prace hydrauliczne">
-<div class="service-info">
-<h3>Hydraulika</h3>
-<p>Pomoc przy pracach hydraulicznych, montażu i podstawowych zadaniach instalacyjnych.</p>
-</div>
-</div>
+<article class="service left">
+<img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=900&q=85" alt="Hydraulika">
+<div class="service-info"><h3>Hydraulika</h3><p>Usługi związane z hydrauliką i wyposażeniem hydraulicznym. Zakres prac ustalamy indywidualnie.</p></div>
+</article>
 
-<div class="service reveal">
-<img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=85" alt="Składanie mebli">
-<div class="service-info">
-<h3>Składanie mebli</h3>
-<p>Składanie i montaż mebli do domu, mieszkania oraz biura. Dbamy o stabilność i estetykę wykonania.</p>
-</div>
-</div>
+<article class="service right">
+<img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85" alt="Składanie mebli">
+<div class="service-info"><h3>Składanie mebli</h3><p>Składanie i montaż mebli. Pomagamy w przygotowaniu funkcjonalnej przestrzeni.</p></div>
+</article>
 </div>
 </div>
 </section>
 
 <section class="about" id="about">
-<div class="container">
-<div class="about-grid">
-<img class="left" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85" alt="Przykładowe wnętrze po montażu">
-<div class="right">
-<span class="tag">KILKA SŁÓW O NAS</span>
-<h2>Twoje zlecenie. Nasza odpowiedzialność.</h2>
-<p>GRUNPROFMONTAGE to usługi montażowe i techniczne na terenie Rzeszowa oraz okolic. Stawiamy na solidne wykonanie, dobry kontakt i uczciwe podejście do klienta.</p>
-<p>Niezależnie od tego, czy potrzebujesz pomocy przy montażu, dostawie, hydraulice czy składaniu mebli, możesz skontaktować się z nami i przedstawić swoje potrzeby.</p>
-<a href="#contact" class="btn primary">POROZMAWIAJMY O TWOIM ZLECENIU</a>
+<div class="container about-grid">
+<div class="left">
+<img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=85" alt="Prace i realizacje">
 </div>
+
+<div class="right">
+<span class="tag">KIM JESTEŚMY?</span>
+<h2>Solidne podejście. Konkretne rozwiązania.</h2>
+<p>GRUNPROFMONTAGE oferuje usługi skierowane do osób i firm, które szukają pomocy w zakresie montażu, dostawy towarów, hydrauliki oraz składania mebli.</p>
+<p>Każdy projekt ma swoje wymagania. Dlatego najpierw poznajemy potrzeby klienta, a następnie ustalamy szczegóły współpracy.</p>
+<p>Działamy w Rzeszowie i okolicach. Zapraszamy do kontaktu i przedstawienia swojego zlecenia.</p>
+<a href="#contact" class="btn primary">POROZMAWIAJMY O TWOIM ZLECENIU</a>
 </div>
 </div>
 </section>
@@ -547,7 +527,7 @@ contactForm.addEventListener("submit", async function(event) {
 
         const result = await response.json();
 
-        // Łączny час очікування wynosi minimum 5 sekund
+        // Łączny czas oczekiwania wynosi minimum 5 sekund
         const elapsed = Date.now() - startTime;
         const remaining = Math.max(0, 5000 - elapsed);
 
