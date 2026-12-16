@@ -1,560 +1,1659 @@
+
 <!doctype html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1c31">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="GRUNPROFMONTAGE - montaż, dostawa towaru, hydraulika i składanie mebli. Rzeszów i okolice.">
 <title>GRUNPROFMONTAGE | Profesjonalne usługi</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-:root{--navy:#0b1c31;--navy2:#153c65;--blue:#287bd0;--bright:#62b0ff;--light:#f3f7fc;--ink:#14283e}
+:root{
+ --green:#168c65;
+ --green-dark:#08704d;
+ --green-light:#e9f5ef;
+ --blue:#2476c9;
+ --orange:#e87925;
+ --dark:#1d2935;
+ --ink:#344454;
+ --muted:#71808d;
+ --light:#f5f8f6;
+ --white:#fff;
+ --border:#e4ebe6;
+ --shadow:0 15px 45px rgba(24,52,39,.09);
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{font-family:Arial,sans-serif;background:var(--light);color:var(--ink);overflow-x:hidden}
-a{text-decoration:none}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:90px;
+}
+
+body{
+ font-family:'Montserrat',Arial,sans-serif;
+ background:var(--light);
+ color:var(--ink);
+ overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
 .container{width:min(1160px,90%);margin:auto}
 
-/* INTRO LOADER */
-#introScreen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;visibility:visible;pointer-events:auto}
-#introScreen::before{content:"";position:absolute;inset:0;background:#fff;opacity:1;transition:opacity .9s ease;z-index:0}
-#introBrand{position:absolute;z-index:1;display:flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap;transform-origin:top left;will-change:transform,opacity}
-#introName{font-size:clamp(30px,5.7vw,68px);font-weight:900;letter-spacing:clamp(0px,.25vw,2px);color:var(--navy);opacity:0;animation:introNameAppear .9s .15s cubic-bezier(.2,.8,.2,1) forwards}
-#introName .logo-blue{color:var(--blue)}
-#introMark{order:-1;width:clamp(62px,6.2vw,76px);height:clamp(62px,6.2vw,76px);flex:0 0 auto;border:4px solid #cbd3dc;border-radius:8px;display:grid;place-items:center;background:transparent;opacity:0;transform:scale(.88);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1),border-color .8s ease}
-#introMark svg{width:78%;height:78%;overflow:visible}
-#introMark path{fill:none;stroke:#aeb8c4;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:42;stroke-dashoffset:42;transition:stroke .8s ease}
-#introMark.show{opacity:1;transform:scale(1);border-color:var(--bright)}
-#introMark.show path{stroke:var(--blue);animation:introCheckDraw .75s .12s ease forwards}
-#introScreen.leaving::before{opacity:0}
-#introScreen.leaving #introBrand{opacity:0;transition:opacity .12s linear}
-@keyframes introNameAppear{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes introCheckDraw{to{stroke-dashoffset:0}}
+/* =========================
+   LOGO
+========================= */
+
+.logo{
+ display:inline-flex;
+ align-items:center;
+ gap:12px;
+ white-space:nowrap;
+}
+
+.logo-text{
+ font-size:clamp(23px,3vw,42px);
+ font-weight:900;
+ letter-spacing:-1.5px;
+ line-height:1;
+ color:var(--dark);
+}
+
+.logo-grun{color:var(--green)}
+.logo-p{color:var(--blue)}
+.logo-m{color:var(--orange)}
+
+.logo-mark{
+ width:clamp(48px,5.5vw,68px);
+ height:clamp(48px,5.5vw,68px);
+ flex:0 0 auto;
+ border:4px solid var(--green);
+ display:grid;
+ place-items:center;
+ background:transparent;
+}
+
+.logo-mark svg{
+ width:82%;
+ height:82%;
+ overflow:visible;
+}
+
+.logo-mark path{
+ fill:none;
+ stroke:var(--green);
+ stroke-width:5.5;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+/* =========================
+   INTRO SCREEN
+========================= */
+
+#introScreen{
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:#fff;
+ visibility:visible;
+ pointer-events:auto;
+}
+
+#introBrand{
+ position:absolute;
+ z-index:2;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ white-space:nowrap;
+ transform-origin:top left;
+ will-change:transform,opacity;
+}
+
+#introName{
+ font-size:clamp(30px,5.7vw,68px);
+ font-weight:900;
+ letter-spacing:-2px;
+ line-height:1;
+ color:#111;
+ white-space:nowrap;
+ transition:color 1.15s ease;
+}
+
+#introName .grun,
+#introName .p,
+#introName .m,
+#introName .rest{
+ color:#111;
+ transition:color 1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+#introBrand.colors #introName .grun{color:var(--green)}
+#introBrand.colors #introName .p{color:var(--blue)}
+#introBrand.colors #introName .m{color:var(--orange)}
+#introBrand.colors #introName .rest{color:var(--dark)}
+
+#introMark{
+ order:-1;
+ width:clamp(62px,6.2vw,76px);
+ height:clamp(62px,6.2vw,76px);
+ flex:0 0 auto;
+ border:4px solid var(--green);
+ display:grid;
+ place-items:center;
+ opacity:0;
+ transform:scale(.75);
+ transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+#introMark svg{
+ width:82%;
+ height:82%;
+ overflow:visible;
+}
+
+#introMark path{
+ fill:none;
+ stroke:var(--green);
+ stroke-width:5.5;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+ stroke-dasharray:55;
+ stroke-dashoffset:55;
+}
+
+#introMark.show{
+ opacity:1;
+ transform:scale(1);
+}
+
+#introMark.show path{
+ animation:drawCheck .9s .15s ease forwards;
+}
+
+@keyframes drawCheck{
+ to{stroke-dashoffset:0}
+}
+
+#introScreen.leaving{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+ transition:opacity .95s ease,visibility .95s;
+}
+
+#introBrand.moving{
+ pointer-events:none;
+}
 
 @media(max-width:600px){
  #introBrand{gap:8px}
- #introName{font-size:clamp(25px,6.8vw,43px);font-weight:900;letter-spacing:0;-webkit-text-stroke:.75px currentColor}
- #introName .logo-blue{-webkit-text-stroke:.75px var(--blue)}
- #introMark{width:44px;height:44px;border-width:3px;border-radius:7px}
- #introMark path{stroke-width:8}
-}
-@media(prefers-reduced-motion:reduce){#introScreen{display:none!important}}
-
-header{position:fixed;top:0;width:100%;z-index:10;background:#0b1c31f5;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff18}
-nav{min-height:76px;display:flex;align-items:center;justify-content:space-between}
-.nav-logo{color:white;font-size:19px;font-weight:900;letter-spacing:1px}
-.nav-logo span{color:var(--bright)}
-.nav-links{display:flex;align-items:center;gap:24px}
-.nav-links a{color:#dce8f5;font-size:13px;font-weight:bold}
-.nav-links a:hover{color:var(--bright)}
-.nav-contact{background:var(--blue);padding:12px 18px;border-radius:6px}
-.menu-btn{display:none;background:none;border:0;color:white;font-size:28px}
-
-.hero{min-height:750px;padding:125px 0 70px;display:flex;align-items:center;color:white;background:linear-gradient(90deg,#071628f2,#071628a8),url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1900&q=85") center/cover}
-.hero-content{text-align:center;width:min(1000px,94%);margin:auto}
-.brand-lockup{position:relative;width:min(940px,100%);min-height:115px;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;gap:12px;opacity:0}
-.brand-lockup.logo-ready{opacity:1}
-.hero-logo{position:relative;z-index:2;white-space:nowrap;padding:0;font-size:clamp(30px,5.7vw,68px);font-weight:900;letter-spacing:clamp(0px,.25vw,2px);text-shadow:0 4px 18px #061426}
-.hero-logo .logo-blue{color:var(--bright)}
-.brand-mark{order:-1;width:clamp(62px,6.2vw,76px);height:clamp(62px,6.2vw,76px);flex:0 0 auto;border:4px solid var(--bright);border-radius:8px;display:grid;place-items:center;background:transparent;box-shadow:0 5px 18px #06142630}
-.brand-mark svg{width:78%;height:78%;overflow:visible}
-.brand-mark path{fill:none;stroke:var(--blue);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
-.hero h1{font-size:clamp(22px,4vw,35px);margin:8px 0 15px;letter-spacing:1px}
-.hero p{color:#c6d5e7;max-width:700px;margin:18px auto;line-height:1.9}
-.hero-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;margin-top:30px}
-.btn{display:inline-block;padding:16px 27px;border-radius:6px;font-weight:800;transition:.3s}
-.primary{background:var(--blue);color:white}
-.outline{border:1px solid #ffffff80;color:white}
-.btn:hover{transform:translateY(-4px);background:white;color:var(--navy)}
-.hero-small{margin-top:40px;color:#b8cce2;font-size:12px;letter-spacing:2px}
-
-@keyframes fade{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
-@keyframes fadeLogo{from{opacity:0}to{opacity:1}}
-
-section{padding:100px 0}
-.heading{text-align:center;margin-bottom:50px}
-.tag{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:3px}
-.heading h2{font-size:clamp(28px,4vw,43px);margin:15px 0;color:var(--navy)}
-.heading p{max-width:680px;margin:auto;color:#718198;line-height:1.8}
-
-.why,.about{background:white}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.why-card{padding:30px 26px;border:1px solid #e4edf6;border-radius:12px;transition:.3s}
-.why-card:hover,.service:hover{transform:translateY(-7px);box-shadow:0 15px 35px #10284418}
-.ico{width:50px;height:50px;display:grid;place-items:center;background:#e8f3ff;color:var(--blue);border-radius:10px;font-size:25px;margin-bottom:18px}
-.why-card h3{margin-bottom:12px;color:var(--navy)}
-.why-card p,.service p{color:#75859a;line-height:1.8;font-size:14px}
-
-.services,.gallery{background:#f0f5fb}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.service{background:white;border-radius:12px;overflow:hidden;transition:.3s}
-.service img{width:100%;height:245px;object-fit:cover;display:block}
-.service-info{padding:26px}
-.service h3{font-size:23px;margin-bottom:12px;color:var(--navy)}
-
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-.about img{width:100%;height:430px;object-fit:cover;border-radius:12px}
-.about h2{font-size:clamp(29px,4vw,43px);color:var(--navy);margin:15px 0 22px}
-.about p{color:#718198;line-height:2;margin-bottom:15px}
-
-.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.gallery-item{height:265px;overflow:hidden;border-radius:10px}
-.gallery-item img{width:100%;height:100%;object-fit:cover;transition:.5s}
-.gallery-item:hover img{transform:scale(1.08)}
-
-.contact{background:linear-gradient(130deg,var(--navy),var(--navy2));color:white}
-.contact .heading h2{color:white}
-.contact .heading p{color:#b6c8dd}
-.contact .tag{color:var(--bright)}
-.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:38px;align-items:start}
-.contact-info h3{font-size:25px;margin-bottom:20px}
-.contact-info>p{color:#b8c9dc;line-height:1.8;margin-bottom:25px}
-.line{background:#ffffff0d;border:1px solid #ffffff15;border-radius:9px;padding:18px;margin-bottom:13px}
-.line small{color:#8ebff0;display:block;margin-bottom:8px}
-.line a,.line span{color:white;word-break:break-word}
-
-form{background:white;color:var(--ink);padding:32px;border-radius:12px}
-form h3{font-size:25px;color:var(--navy);margin-bottom:8px}
-.sub{color:#8290a1;font-size:13px;margin-bottom:24px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:8px}
-.field input,.field textarea,.field select{width:100%;padding:14px;border:1px solid #dce5ef;background:#f8fafc;border-radius:6px;outline:none;color:var(--ink)}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);background:white}
-.field textarea{min-height:125px;resize:vertical}
-.consent{display:flex;gap:9px;align-items:flex-start;color:#718198;font-size:12px;line-height:1.6;margin:17px 0}
-.consent input{margin-top:3px}
-.submit{width:100%;padding:16px;border:0;border-radius:6px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;transition:.2s}
-.submit:disabled{opacity:.6;cursor:wait}
-.honeypot{position:absolute;left:-9999px}
-
-.form-message{display:none;padding:15px;margin-bottom:18px;border-radius:7px;font-size:14px;line-height:1.6}
-.form-message.success{display:block;background:#e7f8ed;color:#176b35;border:1px solid #b8e6c6}
-.form-message.error{display:block;background:#fff0f0;color:#a32121;border:1px solid #f0c2c2}
-
-footer{background:#071526;padding:32px 0;text-align:center;color:#8fa3ba;font-size:13px;line-height:2}
-footer strong{color:white}
-
-.reveal,.left,.right{opacity:0;transition:opacity .8s,transform .8s}
-.reveal{transform:translateY(40px)}
-.left{transform:translateX(-45px)}
-.right{transform:translateX(45px)}
-.visible{opacity:1;transform:translate(0)}
-
-@media(max-width:850px){
-.menu-btn{display:block}
-.nav-links{display:none;position:absolute;top:76px;left:0;width:100%;background:var(--navy);padding:24px;flex-direction:column;gap:22px}
-.nav-links.open{display:flex}
-.grid3{grid-template-columns:repeat(2,1fr)}
-.contact-grid{grid-template-columns:1fr}
-}
-
-@media(max-width:600px){
-section{padding:75px 0}
-.hero{min-height:680px}
-.brand-lockup{min-height:90px;width:100%;gap:8px}
-.hero-logo{font-size:clamp(25px,6.8vw,43px);font-weight:900;letter-spacing:0;-webkit-text-stroke:.75px currentColor}
-.hero-logo .logo-blue{-webkit-text-stroke:.75px var(--bright)}
-.brand-mark{width:44px;height:44px;border-width:3px;border-radius:7px}
-.brand-mark path{stroke-width:8}
-.grid3,.grid2,.gallery-grid,.about-grid,.row{grid-template-columns:1fr}
-.gallery-item{height:235px}
-.about img{height:300px}
-form{padding:22px}
+ #introName{
+  font-size:clamp(25px,6.8vw,43px);
+  letter-spacing:-1px;
+ }
+ #introMark{
+  width:44px;
+  height:44px;
+  border-width:3px;
+ }
+ #introMark path{stroke-width:5.5}
 }
 
 @media(prefers-reduced-motion:reduce){
-*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+ #introScreen{display:none!important}
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ z-index:100;
+ background:rgba(255,255,255,.96);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid rgba(30,60,45,.08);
+}
+
+nav{
+ min-height:86px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
+
+.nav-logo .logo-text{
+ font-size:25px;
+ letter-spacing:-1px;
+}
+
+.nav-logo .logo-mark{
+ width:38px;
+ height:38px;
+ border-width:2.5px;
+}
+
+.nav-logo .logo-mark path{stroke-width:5.5}
+
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:27px;
+}
+
+.nav-links a{
+ color:var(--dark);
+ font-size:12px;
+ font-weight:700;
+ transition:.25s;
+}
+
+.nav-links a:hover{color:var(--green)}
+
+.nav-links .nav-contact{
+ background:var(--green);
+ color:white;
+ padding:14px 22px;
+ border-radius:4px;
+ transition:.3s;
+}
+
+.nav-links .nav-contact:hover{
+ background:var(--green-dark);
+ color:white;
+ transform:translateY(-2px);
+}
+
+.menu-btn{
+ display:none;
+ border:0;
+ background:none;
+ color:var(--dark);
+ font-size:28px;
+ cursor:pointer;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+ min-height:760px;
+ padding:155px 0 85px;
+ display:flex;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+ color:white;
+ background:
+ linear-gradient(90deg,rgba(13,31,24,.91),rgba(13,31,24,.58)),
+ url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1900&q=85")
+ center/cover;
+}
+
+.hero:after{
+ content:"";
+ position:absolute;
+ width:500px;
+ height:500px;
+ right:-180px;
+ bottom:-280px;
+ border:1px solid rgba(255,255,255,.15);
+ border-radius:50%;
+ box-shadow:0 0 0 70px rgba(255,255,255,.025),0 0 0 140px rgba(255,255,255,.02);
+ pointer-events:none;
+}
+
+.hero-content{
+ position:relative;
+ z-index:2;
+ width:min(1050px,94%);
+ margin:auto;
+ text-align:center;
+}
+
+.brand-lockup{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ min-height:105px;
+ margin:0 auto 30px;
+ opacity:0;
+}
+
+.brand-lockup.logo-ready{
+ opacity:1;
+}
+
+.hero-logo{
+ font-size:clamp(30px,5.7vw,68px);
+ font-weight:900;
+ letter-spacing:-2px;
+ line-height:1;
+ white-space:nowrap;
+ text-shadow:0 3px 20px rgba(0,0,0,.2);
+}
+
+.hero-logo .logo-grun{color:#39bb89}
+.hero-logo .logo-p{color:#55a5ef}
+.hero-logo .logo-m{color:#f39449}
+.hero-logo .rest{color:white}
+
+.hero h1{
+ font-size:clamp(25px,4vw,43px);
+ font-weight:900;
+ line-height:1.3;
+ letter-spacing:-1px;
+ margin:15px 0 20px;
+}
+
+.hero h1 span{color:#45c392}
+
+.hero p{
+ max-width:720px;
+ margin:0 auto;
+ color:#e0e9e3;
+ font-size:15px;
+ line-height:2;
+}
+
+.hero-buttons{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:15px;
+ margin-top:35px;
+}
+
+.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ padding:16px 27px;
+ border-radius:4px;
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:.5px;
+ transition:.3s;
+}
+
+.primary{
+ background:var(--green);
+ color:white;
+}
+
+.primary:hover{
+ background:#20a778;
+ transform:translateY(-4px);
+ box-shadow:0 10px 25px #168c6540;
+}
+
+.outline{
+ border:1px solid rgba(255,255,255,.7);
+ color:white;
+}
+
+.outline:hover{
+ background:white;
+ color:var(--dark);
+ transform:translateY(-4px);
+}
+
+.hero-small{
+ margin-top:45px;
+ color:#c6d9cd;
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:3px;
+}
+
+/* =========================
+   COMMON SECTIONS
+========================= */
+
+section{padding:105px 0}
+
+.heading{
+ text-align:center;
+ margin-bottom:55px;
+}
+
+.tag{
+ color:var(--green);
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:3px;
+}
+
+.heading h2{
+ font-size:clamp(29px,4vw,43px);
+ font-weight:900;
+ letter-spacing:-1px;
+ color:var(--dark);
+ margin:15px 0;
+}
+
+.heading p{
+ max-width:690px;
+ margin:auto;
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.9;
+}
+
+/* =========================
+   WHY US
+========================= */
+
+.why,.about{background:white}
+
+.grid3{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+}
+
+.why-card{
+ padding:34px 29px;
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:5px;
+ transition:.35s;
+ position:relative;
+ overflow:hidden;
+}
+
+.why-card:before{
+ content:"";
+ position:absolute;
+ top:0;
+ left:0;
+ width:0;
+ height:3px;
+ background:var(--green);
+ transition:.35s;
+}
+
+.why-card:hover:before{width:100%}
+
+.why-card:hover,.service:hover{
+ transform:translateY(-7px);
+ box-shadow:var(--shadow);
+}
+
+.ico{
+ width:53px;
+ height:53px;
+ display:grid;
+ place-items:center;
+ background:var(--green-light);
+ color:var(--green);
+ border-radius:5px;
+ font-size:25px;
+ font-weight:700;
+ margin-bottom:22px;
+}
+
+.why-card h3{
+ color:var(--dark);
+ font-size:17px;
+ margin-bottom:12px;
+ font-weight:800;
+}
+
+.why-card p,.service p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.9;
+}
+
+/* =========================
+   SERVICES
+========================= */
+
+.services,.gallery{background:#f3f7f4}
+
+.grid2{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:26px;
+}
+
+.service{
+ background:white;
+ border-radius:5px;
+ overflow:hidden;
+ border:1px solid #e8eee9;
+ transition:.35s;
+}
+
+.service img{
+ width:100%;
+ height:270px;
+ object-fit:cover;
+ display:block;
+ transition:.6s;
+}
+
+.service:hover img{transform:scale(1.04)}
+
+.service-info{padding:29px}
+
+.service h3{
+ font-size:22px;
+ font-weight:800;
+ color:var(--dark);
+ margin-bottom:13px;
+}
+
+.service-info:after{
+ content:"";
+ display:block;
+ width:40px;
+ height:3px;
+ background:var(--green);
+ margin-top:20px;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:65px;
+ align-items:center;
+}
+
+.about-image{
+ position:relative;
+}
+
+.about-image:before{
+ content:"";
+ position:absolute;
+ top:-15px;
+ left:-15px;
+ width:45%;
+ height:45%;
+ border-top:4px solid var(--green);
+ border-left:4px solid var(--green);
+ z-index:0;
+}
+
+.about-image img{
+ position:relative;
+ z-index:1;
+ width:100%;
+ height:440px;
+ object-fit:cover;
+ display:block;
+}
+
+.about h2{
+ font-size:clamp(29px,4vw,43px);
+ line-height:1.25;
+ font-weight:900;
+ letter-spacing:-1px;
+ color:var(--dark);
+ margin:16px 0 23px;
+}
+
+.about p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:2;
+ margin-bottom:16px;
+}
+
+.about .btn{margin-top:12px}
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+
+.gallery-item{
+ height:270px;
+ overflow:hidden;
+ border-radius:4px;
+ position:relative;
+ background:#e4eae5;
+}
+
+.gallery-item:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(transparent,rgba(0,0,0,.15));
+ pointer-events:none;
+}
+
+.gallery-item img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+ transition:.6s;
+}
+
+.gallery-item:hover img{transform:scale(1.08)}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact{
+ background:#172a23;
+ color:white;
+ position:relative;
+}
+
+.contact .heading h2{color:white}
+.contact .heading p{color:#c1d0c7}
+.contact .tag{color:#53c79a}
+
+.contact-grid{
+ display:grid;
+ grid-template-columns:.8fr 1.2fr;
+ gap:45px;
+ align-items:start;
+}
+
+.contact-info h3{
+ font-size:26px;
+ font-weight:800;
+ margin-bottom:20px;
+}
+
+.contact-info>p{
+ color:#bdcdc3;
+ font-size:14px;
+ line-height:1.9;
+ margin-bottom:30px;
+}
+
+.line{
+ padding:19px;
+ margin-bottom:13px;
+ border:1px solid #ffffff20;
+ background:#ffffff08;
+ border-radius:4px;
+}
+
+.line small{
+ display:block;
+ color:#60c99d;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:2px;
+ margin-bottom:9px;
+}
+
+.line a,.line span{
+ color:white;
+ font-size:14px;
+ word-break:break-word;
+}
+
+form{
+ background:white;
+ color:var(--ink);
+ padding:35px;
+ border-radius:5px;
+ box-shadow:0 15px 45px #00000020;
+}
+
+form h3{
+ font-size:24px;
+ font-weight:900;
+ color:var(--dark);
+ margin-bottom:9px;
+}
+
+.sub{
+ color:var(--muted);
+ font-size:12px;
+ margin-bottom:25px;
+}
+
+.row{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+
+.field{margin-bottom:17px}
+
+.field label{
+ display:block;
+ font-size:12px;
+ font-weight:800;
+ color:var(--dark);
+ margin-bottom:9px;
+}
+
+.field input,.field textarea,.field select{
+ width:100%;
+ padding:14px;
+ border:1px solid #dfe7e1;
+ background:#f8faf8;
+ border-radius:3px;
+ outline:none;
+ color:var(--ink);
+ font-size:13px;
+ transition:.2s;
+}
+
+.field input:focus,.field textarea:focus,.field select:focus{
+ border-color:var(--green);
+ background:white;
+ box-shadow:0 0 0 3px #168c6510;
+}
+
+.field textarea{
+ min-height:125px;
+ resize:vertical;
+}
+
+.consent{
+ display:flex;
+ align-items:flex-start;
+ gap:10px;
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.7;
+ margin:18px 0;
+}
+
+.consent input{
+ margin-top:3px;
+ accent-color:var(--green);
+}
+
+.submit{
+ width:100%;
+ padding:17px;
+ border:0;
+ border-radius:3px;
+ background:var(--green);
+ color:white;
+ font-weight:800;
+ font-size:12px;
+ letter-spacing:1px;
+ cursor:pointer;
+ transition:.25s;
+}
+
+.submit:hover{background:var(--green-dark)}
+.submit:disabled{opacity:.6;cursor:wait}
+
+.honeypot{
+ position:absolute;
+ left:-9999px;
+}
+
+.form-message{
+ display:none;
+ padding:15px;
+ margin-bottom:18px;
+ border-radius:4px;
+ font-size:13px;
+ line-height:1.6;
+}
+
+.form-message.success{
+ display:block;
+ background:#e7f8ed;
+ color:#176b35;
+ border:1px solid #b8e6c6;
+}
+
+.form-message.error{
+ display:block;
+ background:#fff0f0;
+ color:#a32121;
+ border:1px solid #f0c2c2;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+ background:#101e18;
+ padding:38px 0;
+ text-align:center;
+ color:#9eafa5;
+ font-size:12px;
+ line-height:2.1;
+}
+
+footer strong{
+ color:white;
+ font-size:15px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+.reveal,.left,.right{
+ opacity:0;
+ transition:opacity .8s,transform .8s;
+}
+
+.reveal{transform:translateY(35px)}
+.left{transform:translateX(-40px)}
+.right{transform:translateX(40px)}
+
+.visible{
+ opacity:1;
+ transform:translate(0);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:950px){
+ .nav-links{gap:15px}
+ .nav-links a{font-size:11px}
+ .nav-logo .logo-text{font-size:21px}
+ .nav-logo .logo-mark{width:33px;height:33px}
+}
+
+@media(max-width:850px){
+ .menu-btn{display:block}
+
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:86px;
+  left:0;
+  width:100%;
+  padding:28px;
+  background:white;
+  flex-direction:column;
+  gap:23px;
+  box-shadow:0 15px 25px #00000012;
+ }
+
+ .nav-links.open{display:flex}
+
+ .nav-links a{font-size:13px}
+
+ .grid3{grid-template-columns:repeat(2,1fr)}
+ .contact-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:600px){
+ section{padding:75px 0}
+
+ nav{min-height:75px}
+
+ .nav-links{top:75px}
+
+ .nav-logo .logo-text{
+  font-size:19px;
+  letter-spacing:-.8px;
+ }
+
+ .nav-logo{gap:7px}
+
+ .nav-logo .logo-mark{
+  width:29px;
+  height:29px;
+  border-width:2px;
+ }
+
+ .hero{
+  min-height:690px;
+  padding:125px 0 65px;
+ }
+
+ .brand-lockup{
+  min-height:75px;
+  margin-bottom:22px;
+  gap:8px;
+ }
+
+ .hero-logo{
+  font-size:clamp(25px,6.8vw,43px);
+  letter-spacing:-1px;
+ }
+
+ .logo-mark{
+  width:44px;
+  height:44px;
+  border-width:3px;
+ }
+
+ .hero h1{font-size:26px}
+
+ .hero p{
+  font-size:13px;
+  line-height:1.9;
+ }
+
+ .hero-small{
+  font-size:9px;
+  letter-spacing:1.5px;
+  line-height:2;
+ }
+
+ .hero-buttons{gap:10px}
+
+ .btn{
+  padding:15px 18px;
+  font-size:10px;
+ }
+
+ .grid3,.grid2,.gallery-grid,.about-grid,.row{
+  grid-template-columns:1fr;
+ }
+
+ .why-card{padding:27px 23px}
+
+ .service img{height:225px}
+
+ .about-grid{gap:35px}
+
+ .about-image img{height:300px}
+
+ .gallery-item{height:240px}
+
+ form{padding:23px}
+
+ .contact-grid{gap:30px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
 }
 </style>
 </head>
 
 <body>
 
+<!-- INTRO LOGO -->
+
 <div id="introScreen" aria-label="GRUNPROFMONTAGE">
-  <div id="introBrand">
-    <span id="introName">GRUNPROF<span class="logo-blue">MONTAGE</span></span>
-    <span id="introMark" aria-hidden="true">
-      <svg viewBox="0 0 40 40"><path d="M7 20 L15 28 L32 11"/></svg>
-    </span>
-  </div>
+
+ <div id="introBrand">
+
+  <span id="introName">
+   <span class="grun">Grun</span><span class="p">P</span><span class="rest">rof</span><span class="m">M</span><span class="rest">ontage</span>
+  </span>
+
+  <span id="introMark" aria-hidden="true">
+   <svg viewBox="0 0 40 40">
+    <path d="M5 21 L15 31 L34 7"/>
+   </svg>
+  </span>
+
+ </div>
+
 </div>
+
+<!-- HEADER -->
 
 <header>
 <nav class="container">
-<a class="nav-logo" href="#home">GRUNPROF<span>MONTAGE</span></a>
-<button class="menu-btn" id="menuBtn" aria-label="Otwórz menu" aria-expanded="false">☰</button>
-<div class="nav-links" id="navLinks">
-<a href="#home">Start</a>
-<a href="#why">Dlaczego my?</a>
-<a href="#services">Usługi</a>
-<a href="#about">O nas</a>
-<a href="#gallery">Galeria</a>
-<a class="nav-contact" href="#contact">Kontakt</a>
-</div>
+
+ <a class="logo nav-logo" href="#home" aria-label="GRUNPROFMONTAGE">
+
+  <span class="logo-mark">
+   <svg viewBox="0 0 40 40">
+    <path d="M5 21 L15 31 L34 7"/>
+   </svg>
+  </span>
+
+  <span class="logo-text">
+   <span class="logo-grun">Grun</span><span class="logo-p">P</span><span>rof</span><span class="logo-m">M</span><span>ontage</span>
+  </span>
+
+ </a>
+
+ <button class="menu-btn" id="menuBtn" aria-label="Otwórz menu" aria-expanded="false">☰</button>
+
+ <div class="nav-links" id="navLinks">
+  <a href="#home">Start</a>
+  <a href="#why">Dlaczego my?</a>
+  <a href="#services">Usługi</a>
+  <a href="#about">O nas</a>
+  <a href="#gallery">Galeria</a>
+  <a class="nav-contact" href="#contact">Kontakt</a>
+ </div>
+
 </nav>
 </header>
 
 <main>
 
+<!-- HERO -->
+
 <section class="hero" id="home">
-<div class="hero-content">
-<div class="brand-lockup" id="brandTarget">
-<div class="hero-logo">GRUNPROF<span class="logo-blue">MONTAGE</span></div>
-<div class="brand-mark" aria-label="Znak firmowy">
-<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 20 L15 28 L32 11"/></svg>
-</div>
-</div>
 
-<h1>JAKOŚĆ, KTÓRA MA ZNACZENIE.</h1>
-<p>Szukasz solidnego wykonawcy? Stawiamy na profesjonalne podejście, dokładność i rozwiązania dopasowane do Twoich potrzeb. Poznaj ofertę GRUNPROFMONTAGE.</p>
+ <div class="hero-content">
 
-<div class="hero-buttons">
-<a href="#services" class="btn primary">POZNAJ NASZE USŁUGI</a>
-<a href="#contact" class="btn outline">WYŚLIJ ZAPYTANIE</a>
-</div>
+  <div class="brand-lockup" id="brandTarget">
 
-<div class="hero-small">MONTAŻ • DOSTAWA • HYDRAULIKA • MEBLE</div>
-</div>
+   <div class="logo" style="gap:12px">
+
+    <span class="logo-mark brand-mark">
+     <svg viewBox="0 0 40 40">
+      <path d="M5 21 L15 31 L34 7"/>
+     </svg>
+    </span>
+
+    <span class="hero-logo">
+     <span class="logo-grun">Grun</span><span class="logo-p">P</span><span class="rest">rof</span><span class="logo-m">M</span><span class="rest">ontage</span>
+    </span>
+
+   </div>
+
+  </div>
+
+  <h1>JAKOŚĆ, KTÓRA <span>MA ZNACZENIE.</span></h1>
+
+  <p>
+   Szukasz solidnego wykonawcy? Stawiamy na profesjonalne podejście,
+   dokładność i rozwiązania dopasowane do Twoich potrzeb.
+   Poznaj ofertę GRUNPROFMONTAGE.
+  </p>
+
+  <div class="hero-buttons">
+   <a href="#services" class="btn primary">POZNAJ NASZE USŁUGI</a>
+   <a href="#contact" class="btn outline">WYŚLIJ ZAPYTANIE</a>
+  </div>
+
+  <div class="hero-small">
+   MONTAŻ • DOSTAWA • HYDRAULIKA • MEBLE
+  </div>
+
+ </div>
+
 </section>
+
+<!-- WHY US -->
 
 <section class="why" id="why">
-<div class="container">
-<div class="heading reveal">
-<span class="tag">NASZE ATUTY</span>
-<h2>Dlaczego warto wybrać nas?</h2>
-<p>Dobra współpraca zaczyna się od zrozumienia potrzeb. Stawiamy na jasną komunikację i staranne wykonanie.</p>
-</div>
 
-<div class="grid3">
-<article class="why-card reveal"><div class="ico">✓</div><h3>Indywidualne podejście</h3><p>Każde zlecenie traktujemy indywidualnie i dopasowujemy zakres usług do potrzeb klienta.</p></article>
-<article class="why-card reveal"><div class="ico">◆</div><h3>Dokładność</h3><p>Zwracamy uwagę na szczegóły i jakość wykonywanych prac.</p></article>
-<article class="why-card reveal"><div class="ico">↗</div><h3>Kompleksowa oferta</h3><p>Montaż, dostawa, hydraulika i składanie mebli w jednym miejscu.</p></article>
-<article class="why-card reveal"><div class="ico">◎</div><h3>Jasna komunikacja</h3><p>Ustalamy szczegóły zlecenia i informujemy o zakresie prac.</p></article>
-<article class="why-card reveal"><div class="ico">⌂</div><h3>Rzeszów i okolice</h3><p>Zapraszamy do kontaktu w sprawie realizacji usług w regionie.</p></article>
-<article class="why-card reveal"><div class="ico">✦</div><h3>Zaangażowanie</h3><p>Zależy nam na dobrym kontakcie i satysfakcji klienta.</p></article>
-</div>
+<div class="container">
+
+ <div class="heading reveal">
+  <span class="tag">NASZE ATUTY</span>
+  <h2>Dlaczego warto wybrać nas?</h2>
+  <p>Dobra współpraca zaczyna się od zrozumienia potrzeb. Stawiamy na jasną komunikację i staranne wykonanie.</p>
+ </div>
+
+ <div class="grid3">
+
+  <article class="why-card reveal">
+   <div class="ico">✓</div>
+   <h3>Indywidualne podejście</h3>
+   <p>Każde zlecenie traktujemy indywidualnie i dopasowujemy zakres usług do potrzeb klienta.</p>
+  </article>
+
+  <article class="why-card reveal">
+   <div class="ico">◆</div>
+   <h3>Dokładność</h3>
+   <p>Zwracamy uwagę na szczegóły i jakość wykonywanych prac.</p>
+  </article>
+
+  <article class="why-card reveal">
+   <div class="ico">↗</div>
+   <h3>Kompleksowa oferta</h3>
+   <p>Montaż, dostawa, hydraulika i składanie mebli w jednym miejscu.</p>
+  </article>
+
+  <article class="why-card reveal">
+   <div class="ico">◎</div>
+   <h3>Jasna komunikacja</h3>
+   <p>Ustalamy szczegóły zlecenia i informujemy o zakresie prac.</p>
+  </article>
+
+  <article class="why-card reveal">
+   <div class="ico">⌂</div>
+   <h3>Rzeszów i okolice</h3>
+   <p>Zapraszamy do kontaktu w sprawie realizacji usług w regionie.</p>
+  </article>
+
+  <article class="why-card reveal">
+   <div class="ico">✦</div>
+   <h3>Zaangażowanie</h3>
+   <p>Zależy nam na dobrym kontakcie i satysfakcji klienta.</p>
+  </article>
+
+ </div>
+
 </div>
 </section>
+
+<!-- SERVICES -->
 
 <section class="services" id="services">
+
 <div class="container">
-<div class="heading reveal">
-<span class="tag">CO OFERUJEMY</span>
-<h2>Nasze usługi</h2>
-<p>Poznaj zakres usług GRUNPROFMONTAGE. Skontaktuj się z nami, aby omówić swój projekt.</p>
-</div>
 
-<div class="grid2">
-<article class="service left">
-<img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=85" alt="Prace montażowe">
-<div class="service-info"><h3>Montaż</h3><p>Usługi montażowe i instalacyjne. Dbamy o staranne wykonanie oraz dopasowanie prac do zlecenia.</p></div>
-</article>
+ <div class="heading reveal">
+  <span class="tag">CO OFERUJEMY</span>
+  <h2>Nasze usługi</h2>
+  <p>Poznaj zakres usług GRUNPROFMONTAGE. Skontaktuj się z nami, aby omówić swój projekt.</p>
+ </div>
 
-<article class="service right">
-<img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=85" alt="Transport i dostawa">
-<div class="service-info"><h3>Dostawa towaru</h3><p>Dostarczanie towarów pod wskazany adres. Skontaktuj się z nami, aby ustalić szczegóły transportu.</p></div>
-</article>
+ <div class="grid2">
 
-<article class="service left">
-<img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=900&q=85" alt="Hydraulika">
-<div class="service-info"><h3>Hydraulika</h3><p>Usługi związane z hydrauliką i wyposażeniem hydraulicznym. Zakres prac ustalamy indywidualnie.</p></div>
-</article>
+  <article class="service left">
+   <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=85" alt="Prace montażowe">
+   <div class="service-info">
+    <h3>Montaż</h3>
+    <p>Usługi montażowe i instalacyjne. Dbamy o staranne wykonanie oraz dopasowanie prac do zlecenia.</p>
+   </div>
+  </article>
 
-<article class="service right">
-<img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85" alt="Składanie mebli">
-<div class="service-info"><h3>Składanie mebli</h3><p>Składanie i montaż mebli. Pomagamy w przygotowaniu funkcjonalnej przestrzeni.</p></div>
-</article>
-</div>
+  <article class="service right">
+   <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=85" alt="Transport i dostawa">
+   <div class="service-info">
+    <h3>Dostawa towaru</h3>
+    <p>Dostarczanie towarów pod wskazany adres. Skontaktuj się z nami, aby ustalić szczegóły transportu.</p>
+   </div>
+  </article>
+
+  <article class="service left">
+   <img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=900&q=85" alt="Hydraulika">
+   <div class="service-info">
+    <h3>Hydraulika</h3>
+    <p>Usługi związane z hydrauliką i wyposażeniem hydraulicznym. Zakres prac ustalamy indywidualnie.</p>
+   </div>
+  </article>
+
+  <article class="service right">
+   <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85" alt="Składanie mebli">
+   <div class="service-info">
+    <h3>Składanie mebli</h3>
+    <p>Składanie i montaż mebli. Pomagamy w przygotowaniu funkcjonalnej przestrzeni.</p>
+   </div>
+  </article>
+
+ </div>
+
 </div>
 </section>
+
+<!-- ABOUT -->
 
 <section class="about" id="about">
-<div class="container about-grid">
-<div class="left">
-<img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=85" alt="Prace i realizacje">
-</div>
 
-<div class="right">
-<span class="tag">KIM JESTEŚMY?</span>
-<h2>Solidne podejście. Konkretne rozwiązania.</h2>
-<p>GRUNPROFMONTAGE oferuje usługi skierowane do osób i firm, które szukają pomocy w zakresie montażu, dostawy towarów, hydrauliki oraz składania mebli.</p>
-<p>Każdy projekt ma swoje wymagania. Dlatego najpierw poznajemy potrzeby klienta, a następnie ustalamy szczegóły współpracy.</p>
-<p>Działamy w Rzeszowie i okolicach. Zapraszamy do kontaktu i przedstawienia swojego zlecenia.</p>
-<a href="#contact" class="btn primary">POROZMAWIAJMY O TWOIM ZLECENIU</a>
-</div>
+<div class="container about-grid">
+
+ <div class="about-image left">
+  <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=85" alt="Prace i realizacje">
+ </div>
+
+ <div class="right">
+
+  <span class="tag">KIM JESTEŚMY?</span>
+
+  <h2>Solidne podejście. Konkretne rozwiązania.</h2>
+
+  <p>GRUNPROFMONTAGE oferuje usługi skierowane do osób i firm, które szukają pomocy w zakresie montażu, dostawy towarów, hydrauliki oraz składania mebli.</p>
+
+  <p>Każdy projekt ma swoje wymagania. Dlatego najpierw poznajemy potrzeby klienta, a następnie ustalamy szczegóły współpracy.</p>
+
+  <p>Działamy w Rzeszowie i okolicach. Zapraszamy do kontaktu i przedstawienia swojego zlecenia.</p>
+
+  <a href="#contact" class="btn primary">POROZMAWIAJMY O TWOIM ZLECENIU</a>
+
+ </div>
+
 </div>
 </section>
+
+<!-- GALLERY -->
 
 <section class="gallery" id="gallery">
-<div class="container">
-<div class="heading reveal">
-<span class="tag">NASZA PRACA</span>
-<h2>Galeria usług</h2>
-<p>To przykładowe zdjęcia poglądowe. Później zastąpimy je fotografiami Twoich prawdziwych realizacji.</p>
-</div>
 
-<div class="gallery-grid">
-<div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=85" alt="Prace montażowe - zdjęcie poglądowe"></div>
-<div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=85" alt="Prace budowlane - zdjęcie poglądowe"></div>
-<div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=85" alt="Meble - zdjęcie poglądowe"></div>
-<div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85" alt="Wnętrza - zdjęcie poglądowe"></div>
-<div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=85" alt="Montaż - zdjęcie poglądowe"></div>
-<div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=85" alt="Dostawa - zdjęcie poglądowe"></div>
-</div>
+<div class="container">
+
+ <div class="heading reveal">
+  <span class="tag">NASZA PRACA</span>
+  <h2>Galeria usług</h2>
+  <p>To przykładowe zdjęcia poglądowe. Później zastąpimy je fotografiami Twoich prawdziwych realizacji.</p>
+ </div>
+
+ <div class="gallery-grid">
+
+  <div class="gallery-item reveal">
+   <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=85" alt="Prace montażowe">
+  </div>
+
+  <div class="gallery-item reveal">
+   <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=85" alt="Prace budowlane">
+  </div>
+
+  <div class="gallery-item reveal">
+   <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=85" alt="Meble">
+  </div>
+
+  <div class="gallery-item reveal">
+   <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85" alt="Wnętrza">
+  </div>
+
+  <div class="gallery-item reveal">
+   <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=85" alt="Montaż">
+  </div>
+
+  <div class="gallery-item reveal">
+   <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=85" alt="Dostawa">
+  </div>
+
+ </div>
+
 </div>
 </section>
 
+<!-- CONTACT -->
+
 <section class="contact" id="contact">
+
 <div class="container">
 
-<div class="heading reveal">
-<span class="tag">SKONTAKTUJ SIĘ Z NAMI</span>
-<h2>Opowiedz nam o swoim zleceniu.</h2>
-<p>Wypełnij formularz, opisz czego potrzebujesz i prześlij zapytanie. Skontaktujemy się z Tobą.</p>
-</div>
+ <div class="heading reveal">
+  <span class="tag">SKONTAKTUJ SIĘ Z NAMI</span>
+  <h2>Opowiedz nam o swoim zleceniu.</h2>
+  <p>Wypełnij formularz, opisz czego potrzebujesz i prześlij zapytanie. Skontaktujemy się z Tobą.</p>
+ </div>
 
-<div class="contact-grid">
+ <div class="contact-grid">
 
-<div class="contact-info left">
-<h3>Porozmawiajmy!</h3>
-<p>Masz pytania dotyczące usług? Chcesz ustalić szczegóły współpracy? Napisz lub zadzwoń.</p>
+  <div class="contact-info left">
 
-<div class="line"><small>TELEFON</small><a href="tel:+48575808623">+48 575 808 623</a></div>
-<div class="line"><small>ADRES E-MAIL</small><a href="mailto:tw1ks22010222@gmail.com">tw1ks22010222@gmail.com</a></div>
-<div class="line"><small>LOKALIZACJA</small><span>Rzeszów, Polska</span></div>
-</div>
+   <h3>Porozmawiajmy!</h3>
 
-<form id="contactForm" action="https://formsubmit.co/ajax/tw1ks22010222@gmail.com" method="POST" class="right">
+   <p>Masz pytania dotyczące usług? Chcesz ustalić szczegóły współpracy? Napisz lub zadzwoń.</p>
 
-<h3>Formularz kontaktowy</h3>
-<p class="sub">Wypełnij pola poniżej. Pola oznaczone * są wymagane.</p>
+   <div class="line">
+    <small>TELEFON</small>
+    <a href="tel:+48575808623">+48 575 808 623</a>
+   </div>
 
-<div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+   <div class="line">
+    <small>ADRES E-MAIL</small>
+    <a href="mailto:tw1ks22010222@gmail.com">tw1ks22010222@gmail.com</a>
+   </div>
 
-<input type="hidden" name="_subject" value="Nowe zapytanie - GRUNPROFMONTAGE">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
+   <div class="line">
+    <small>LOKALIZACJA</small>
+    <span>Rzeszów, Polska</span>
+   </div>
 
-<div class="row">
-<div class="field">
-<label for="name">Imię i nazwisko *</label>
-<input id="name" name="name" type="text" maxlength="100" placeholder="Jan Kowalski" required>
-</div>
+  </div>
 
-<div class="field">
-<label for="phone">Numer telefonu *</label>
-<input id="phone" name="phone" type="tel" maxlength="30" placeholder="+48 000 000 000" required>
-</div>
-</div>
+  <form id="contactForm" action="https://formsubmit.co/ajax/tw1ks22010222@gmail.com" method="POST" class="right">
 
-<div class="field">
-<label for="email">Adres e-mail *</label>
-<input id="email" name="email" type="email" maxlength="150" placeholder="twoj@email.com" required>
-</div>
+   <h3>Formularz kontaktowy</h3>
+   <p class="sub">Wypełnij pola poniżej. Pola oznaczone * są wymagane.</p>
 
-<div class="field">
-<label for="service">Rodzaj usługi</label>
-<select id="service" name="service">
-<option>Montaż</option>
-<option>Dostawa towaru</option>
-<option>Hydraulika</option>
-<option>Składanie mebli</option>
-<option>Inne</option>
-</select>
-</div>
+   <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
 
-<div class="field">
-<label for="message">Opisz, czego potrzebujesz *</label>
-<textarea id="message" name="message" maxlength="3000" placeholder="Opisz krótko swoje zlecenie..." required></textarea>
-</div>
+   <input type="hidden" name="_subject" value="Nowe zapytanie - GRUNPROFMONTAGE">
+   <input type="hidden" name="_template" value="table">
+   <input type="hidden" name="_captcha" value="false">
 
-<div class="honeypot" aria-hidden="true">
-<label for="website">Nie wypełniaj tego pola</label>
-<input id="website" type="text" name="_honey" tabindex="-1" autocomplete="off">
-</div>
+   <div class="row">
 
-<label class="consent">
-<input type="checkbox" name="zgoda_na_przetwarzanie_danych" value="Tak" required>
-<span>Wyrażam zgodę na przetwarzanie podanych danych w celu obsługi mojego zapytania. *</span>
-</label>
+    <div class="field">
+     <label for="name">Imię i nazwisko *</label>
+     <input id="name" name="name" type="text" maxlength="100" placeholder="Jan Kowalski" required>
+    </div>
 
-<button class="submit" id="submitButton" type="submit">WYŚLIJ ZAPYTANIE →</button>
+    <div class="field">
+     <label for="phone">Numer telefonu *</label>
+     <input id="phone" name="phone" type="tel" maxlength="30" placeholder="+48 000 000 000" required>
+    </div>
 
-</form>
-</div>
+   </div>
+
+   <div class="field">
+    <label for="email">Adres e-mail *</label>
+    <input id="email" name="email" type="email" maxlength="150" placeholder="twoj@email.com" required>
+   </div>
+
+   <div class="field">
+    <label for="service">Rodzaj usługi</label>
+    <select id="service" name="service">
+     <option>Montaż</option>
+     <option>Dostawa towaru</option>
+     <option>Hydraulika</option>
+     <option>Składanie mebli</option>
+     <option>Inne</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label for="message">Opisz, czego potrzebujesz *</label>
+    <textarea id="message" name="message" maxlength="3000" placeholder="Opisz krótko swoje zlecenie..." required></textarea>
+   </div>
+
+   <div class="honeypot" aria-hidden="true">
+    <label for="website">Nie wypełniaj tego pola</label>
+    <input id="website" type="text" name="_honey" tabindex="-1" autocomplete="off">
+   </div>
+
+   <label class="consent">
+    <input type="checkbox" name="zgoda_na_przetwarzanie_danych" value="Tak" required>
+    <span>Wyrażam zgodę na przetwarzanie podanych danych w celu obsługi mojego zapytania. *</span>
+   </label>
+
+   <button class="submit" id="submitButton" type="submit">WYŚLIJ ZAPYTANIE →</button>
+
+  </form>
+
+ </div>
+
 </div>
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
 <div class="container">
-<strong>GRUNPROFMONTAGE</strong>
-<p>Profesjonalne usługi montażowe i nie tylko.</p>
-<p>Rzeszów, Polska</p>
-<p>© <span id="year"></span> GRUNPROFMONTAGE. Wszelkie prawa zastrzeżone.</p>
+ <strong>GRUNPROFMONTAGE</strong>
+ <p>Profesjonalne usługi montażowe i nie tylko.</p>
+ <p>Rzeszów, Polska</p>
+ <p>© <span id="year"></span> GRUNPROFMONTAGE. Wszelkie prawa zastrzeżone.</p>
 </div>
 </footer>
 
 <script>
-// Плавное появление логотипа и перемещение целиком на точное место в hero.
+
+/* =========================
+   INTRO ANIMATION
+========================= */
+
 (() => {
-    const screen = document.getElementById("introScreen");
-    const introBrand = document.getElementById("introBrand");
-    const introMark = document.getElementById("introMark");
-    const target = document.getElementById("brandTarget");
 
-    if (!screen || !introBrand || !introMark || !target) {
-        target?.classList.add("logo-ready");
-        screen?.remove();
-        return;
-    }
+ const screen = document.getElementById("introScreen");
+ const introBrand = document.getElementById("introBrand");
+ const introMark = document.getElementById("introMark");
+ const target = document.getElementById("brandTarget");
 
-    const finish = () => {
-        target.classList.add("logo-ready");
-        screen.classList.add("leaving");
-        setTimeout(() => screen.remove(), 950);
-    };
+ if(!screen || !introBrand || !introMark || !target){
+  target?.classList.add("logo-ready");
+  screen?.remove();
+  return;
+ }
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        finish();
-        return;
-    }
+ const finish = () => {
+  target.classList.add("logo-ready");
+  screen.classList.add("leaving");
 
-    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  setTimeout(() => {
+   screen.remove();
+  },1000);
+ };
 
-    (async () => {
-        await wait(850);
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  finish();
+  return;
+ }
 
-        introMark.classList.add("show");
-        await wait(1050);
+ const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
 
-        await document.fonts.ready;
-        const startRect = introBrand.getBoundingClientRect();
-        const heroText = target.querySelector(".hero-logo");
-        const heroMark = target.querySelector(".brand-mark");
+ (async() => {
 
-        if (!heroText || !heroMark) {
-            finish();
-            return;
-        }
+  // 1. Black text appears
+  await wait(650);
 
-        const textRect = heroText.getBoundingClientRect();
-        const markRect = heroMark.getBoundingClientRect();
-        const targetLeft = Math.min(textRect.left, markRect.left);
-        const targetTop = Math.min(textRect.top, markRect.top);
-        const dx = targetLeft - startRect.left;
-        const dy = targetTop - startRect.top;
+  // 2. Text gradually changes to logo colors
+  introBrand.classList.add("colors");
 
-        const movement = introBrand.animate([
-            { transform: "translate(0px, 0px)" },
-            { transform: `translate(${dx}px, ${dy}px)` }
-        ], {
-            duration: 1450,
-            easing: "cubic-bezier(.2,.72,.22,1)",
-            fill: "forwards"
-        });
+  await wait(1150);
 
-        await movement.finished;
-        finish();
-    })().catch(() => finish());
+  // 3. Green square and checkmark appear
+  introMark.classList.add("show");
+
+  await wait(1200);
+
+  // 4. Prepare the final position
+  await document.fonts.ready;
+
+  const startRect = introBrand.getBoundingClientRect();
+
+  const heroLogo = target.querySelector(".hero-logo");
+  const heroMark = target.querySelector(".brand-mark");
+
+  if(!heroLogo || !heroMark){
+   finish();
+   return;
+  }
+
+  const textRect = heroLogo.getBoundingClientRect();
+  const markRect = heroMark.getBoundingClientRect();
+
+  const targetLeft = Math.min(textRect.left,markRect.left);
+  const targetTop = Math.min(textRect.top,markRect.top);
+
+  const targetWidth = Math.max(
+   textRect.right,
+   markRect.right
+  ) - targetLeft;
+
+  const targetHeight = Math.max(
+   textRect.bottom,
+   markRect.bottom
+  ) - targetTop;
+
+  const dx = targetLeft - startRect.left;
+  const dy = targetTop - startRect.top;
+
+  const scaleX = targetWidth / startRect.width;
+  const scaleY = targetHeight / startRect.height;
+
+  // 5. Move the entire logo to its place
+  const movement = introBrand.animate([
+
+   {
+    transform:"translate(0px,0px) scale(1)"
+   },
+
+   {
+    transform:`translate(${dx}px,${dy}px) scale(${scaleX},${scaleY})`
+   }
+
+  ],{
+
+   duration:1550,
+   easing:"cubic-bezier(.2,.72,.22,1)",
+   fill:"forwards"
+
+  });
+
+  await movement.finished;
+
+  // 6. Reveal the website
+  finish();
+
+ })().catch(() => finish());
+
 })();
+
+
+/* =========================
+   MOBILE MENU
+========================= */
 
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
-menuBtn.addEventListener("click", () => {
-    const open = navLinks.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", open);
-    menuBtn.textContent = open ? "✕" : "☰";
+menuBtn.addEventListener("click",() => {
+
+ const open = navLinks.classList.toggle("open");
+
+ menuBtn.setAttribute("aria-expanded",open);
+ menuBtn.textContent = open ? "✕" : "☰";
+
 });
 
 document.querySelectorAll(".nav-links a").forEach(a => {
-    a.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-        menuBtn.textContent = "☰";
-    });
+
+ a.addEventListener("click",() => {
+
+  navLinks.classList.remove("open");
+
+  menuBtn.setAttribute("aria-expanded","false");
+  menuBtn.textContent = "☰";
+
+ });
+
 });
 
+
+/* =========================
+   SCROLL ANIMATIONS
+========================= */
+
 const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-        if (e.isIntersecting) {
-            e.target.classList.add("visible");
-            observer.unobserve(e.target);
-        }
-    });
-}, {threshold: 0.12});
 
-document.querySelectorAll(".reveal,.left,.right").forEach(el => observer.observe(el));
+ entries.forEach(e => {
 
-document.getElementById("year").textContent = new Date().getFullYear();
+  if(e.isIntersecting){
+
+   e.target.classList.add("visible");
+   observer.unobserve(e.target);
+
+  }
+
+ });
+
+},{threshold:.12});
+
+document.querySelectorAll(".reveal,.left,.right").forEach(el => {
+ observer.observe(el);
+});
 
 
-// FORMULARZ KONTAKTOWY
+/* =========================
+   CURRENT YEAR
+========================= */
+
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+
+
+/* =========================
+   CONTACT FORM
+========================= */
+
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
 const submitButton = document.getElementById("submitButton");
 
-contactForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
+contactForm.addEventListener("submit",async function(event){
 
-    if (!contactForm.reportValidity()) {
-        return;
-    }
+ event.preventDefault();
 
-    submitButton.disabled = true;
-    submitButton.textContent = "WYSYŁANIE...";
-    formMessage.className = "form-message";
-    formMessage.textContent = "";
+ if(!contactForm.reportValidity()){
+  return;
+ }
 
-    const startTime = Date.now();
+ submitButton.disabled = true;
+ submitButton.textContent = "WYSYŁANIE...";
 
-    try {
-        const response = await fetch(contactForm.action, {
-            method: "POST",
-            body: new FormData(contactForm),
-            headers: {
-                "Accept": "application/json"
-            }
-        });
+ formMessage.className = "form-message";
+ formMessage.textContent = "";
 
-        const result = await response.json();
+ const startTime = Date.now();
 
-        const elapsed = Date.now() - startTime;
-        const remaining = Math.max(0, 5000 - elapsed);
+ try{
 
-        await new Promise(resolve => setTimeout(resolve, remaining));
+  const response = await fetch(contactForm.action,{
 
-        if (response.ok && result.success) {
-            formMessage.className = "form-message success";
-            formMessage.textContent =
-                "Dziękujemy! Twoja wiadomość została wysłana. Skontaktujemy się z Tobą.";
+   method:"POST",
 
-            contactForm.reset();
+   body:new FormData(contactForm),
 
-        } else {
-            throw new Error(result.message || "Sending failed");
-        }
+   headers:{
+    "Accept":"application/json"
+   }
 
-    } catch (error) {
-        const elapsed = Date.now() - startTime;
-        const remaining = Math.max(0, 5000 - elapsed);
+  });
 
-        await new Promise(resolve => setTimeout(resolve, remaining));
+  const result = await response.json();
 
-        formMessage.className = "form-message error";
-        formMessage.textContent =
-            "Wystąpił problem z wysłaniem wiadomości. Sprawdź połączenie i spróbuj ponownie.";
+  const elapsed = Date.now() - startTime;
+  const remaining = Math.max(0,5000 - elapsed);
 
-        console.error("FormSubmit error:", error);
+  await new Promise(resolve => setTimeout(resolve,remaining));
 
-    } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = "WYŚLIJ ZAPYTANIE →";
-    }
+  if(response.ok && result.success){
+
+   formMessage.className = "form-message success";
+
+   formMessage.textContent =
+    "Dziękujemy! Twoja wiadomość została wysłana. Skontaktujemy się z Tobą.";
+
+   contactForm.reset();
+
+  }else{
+
+   throw new Error(result.message || "Sending failed");
+
+  }
+
+ }catch(error){
+
+  const elapsed = Date.now() - startTime;
+  const remaining = Math.max(0,5000 - elapsed);
+
+  await new Promise(resolve => setTimeout(resolve,remaining));
+
+  formMessage.className = "form-message error";
+
+  formMessage.textContent =
+   "Wystąpił problem z wysłaniem wiadomości. Sprawdź połączenie i spróbuj ponownie.";
+
+  console.error("FormSubmit error:",error);
+
+ }finally{
+
+  submitButton.disabled = false;
+  submitButton.textContent = "WYŚLIJ ZAPYTANIE →";
+
+ }
+
 });
+
 </script>
 
 </body>
