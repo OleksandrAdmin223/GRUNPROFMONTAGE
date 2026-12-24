@@ -1,0 +1,1664 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111a20">
+<meta name="description" content="GRUNPROFMONTAGE - montaż, dostawa towaru, hydraulika i składanie mebli. Rzeszów i okolice.">
+<title>GRUNPROFMONTAGE | Profesjonalne usługi</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --green:#159568;
+ --green-dark:#08704d;
+ --green-light:#e7f4ed;
+ --blue:#2879c9;
+ --orange:#e58a32;
+ --dark:#17232b;
+ --dark2:#202e37;
+ --ink:#35434b;
+ --muted:#7a878d;
+ --paper:#f4f3ee;
+ --white:#fff;
+ --border:#e4e6df;
+ --shadow:0 20px 55px rgba(20,35,30,.10);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{
+ scroll-behavior:smooth;
+ scroll-padding-top:95px;
+}
+
+body{
+ font-family:'Montserrat',Arial,sans-serif;
+ background:var(--paper);
+ color:var(--ink);
+ overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+.container{width:min(1180px,90%);margin:auto}
+
+/* LOGO */
+
+.logo{
+ display:inline-flex;
+ align-items:center;
+ gap:12px;
+ white-space:nowrap;
+}
+
+.logo-text{
+ font-size:clamp(23px,3vw,42px);
+ font-weight:900;
+ letter-spacing:-1.8px;
+ line-height:1;
+ color:var(--dark);
+}
+
+.logo-grun{color:var(--green)}
+.logo-p{color:var(--blue)}
+.logo-m{color:var(--orange)}
+
+.logo-mark{
+ width:clamp(48px,5.5vw,68px);
+ height:clamp(48px,5.5vw,68px);
+ flex:0 0 auto;
+ border:4px solid var(--green);
+ display:grid;
+ place-items:center;
+ background:transparent;
+}
+
+.logo-mark svg{
+ width:88%;
+ height:88%;
+ overflow:visible;
+}
+
+.logo-mark path{
+ fill:none;
+ stroke:var(--green);
+ stroke-width:6.5;
+ stroke-linecap:square;
+ stroke-linejoin:miter;
+}
+
+/* INTRO */
+
+#introScreen{
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:#fff;
+ visibility:visible;
+ pointer-events:auto;
+}
+
+#introBrand{
+ position:absolute;
+ z-index:2;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ white-space:nowrap;
+ transform-origin:top left;
+ will-change:transform,opacity;
+}
+
+#introName{
+ font-size:clamp(30px,5.7vw,68px);
+ font-weight:900;
+ letter-spacing:-2px;
+ line-height:1;
+ white-space:nowrap;
+}
+
+#introName .grun,
+#introName .p,
+#introName .m,
+#introName .rest{
+ color:#111;
+ transition:color 1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+#introBrand.colors #introName .grun{color:var(--green)}
+#introBrand.colors #introName .p{color:var(--blue)}
+#introBrand.colors #introName .m{color:var(--orange)}
+#introBrand.colors #introName .rest{color:var(--dark)}
+
+#introMark{
+ order:-1;
+ width:clamp(62px,6.2vw,76px);
+ height:clamp(62px,6.2vw,76px);
+ flex:0 0 auto;
+ border:4px solid var(--green);
+ display:grid;
+ place-items:center;
+ opacity:0;
+ transform:scale(.75);
+ transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+#introMark svg{
+ width:88%;
+ height:88%;
+ overflow:visible;
+}
+
+#introMark path{
+ fill:none;
+ stroke:var(--green);
+ stroke-width:6.5;
+ stroke-linecap:square;
+ stroke-linejoin:miter;
+ stroke-dasharray:60;
+ stroke-dashoffset:60;
+}
+
+#introMark.show{
+ opacity:1;
+ transform:scale(1);
+}
+
+#introMark.show path{
+ animation:drawCheck .9s .15s ease forwards;
+}
+
+@keyframes drawCheck{
+ to{stroke-dashoffset:0}
+}
+
+#introScreen.leaving{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+ transition:opacity .95s ease,visibility .95s;
+}
+
+@media(max-width:600px){
+ #introBrand{gap:8px}
+ #introName{
+  font-size:clamp(25px,6.8vw,43px);
+  letter-spacing:-1px;
+ }
+ #introMark{
+  width:44px;
+  height:44px;
+  border-width:3px;
+ }
+ #introMark path{stroke-width:6}
+}
+
+/* HEADER */
+
+header{
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ z-index:100;
+ background:rgba(244,243,238,.94);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid rgba(23,35,43,.08);
+}
+
+nav{
+ min-height:88px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
+
+.nav-logo .logo-text{
+ font-size:25px;
+ letter-spacing:-1.2px;
+}
+
+.nav-logo .logo-mark{
+ width:39px;
+ height:39px;
+ border-width:2.8px;
+}
+
+.nav-logo .logo-mark path{stroke-width:6}
+
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:27px;
+}
+
+.nav-links a{
+ color:var(--dark);
+ font-size:12px;
+ font-weight:800;
+ transition:.25s;
+}
+
+.nav-links a:hover{color:var(--green)}
+
+.nav-links .nav-contact{
+ background:var(--dark);
+ color:white;
+ padding:15px 23px;
+ border-radius:2px;
+ transition:.3s;
+}
+
+.nav-links .nav-contact:hover{
+ background:var(--green);
+ color:white;
+ transform:translateY(-2px);
+}
+
+.menu-btn{
+ display:none;
+ border:0;
+ background:none;
+ color:var(--dark);
+ font-size:28px;
+ cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+ min-height:790px;
+ padding:155px 0 90px;
+ display:flex;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+ color:white;
+ background:
+ linear-gradient(110deg,rgba(13,25,30,.96),rgba(13,25,30,.70)),
+ url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1900&q=85")
+ center/cover;
+}
+
+.hero:before{
+ content:"";
+ position:absolute;
+ width:550px;
+ height:550px;
+ border:1px solid rgba(255,255,255,.12);
+ border-radius:50%;
+ right:-190px;
+ top:100px;
+ box-shadow:0 0 0 75px rgba(255,255,255,.025),0 0 0 150px rgba(255,255,255,.02);
+}
+
+.hero:after{
+ content:"";
+ position:absolute;
+ width:5px;
+ height:170px;
+ background:var(--green);
+ left:5%;
+ bottom:0;
+}
+
+.hero-content{
+ position:relative;
+ z-index:2;
+ width:min(1050px,94%);
+ margin:auto;
+ text-align:center;
+}
+
+.brand-lockup{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ min-height:105px;
+ margin:0 auto 34px;
+ opacity:0;
+}
+
+.brand-lockup.logo-ready{opacity:1}
+
+.hero-logo{
+ font-size:clamp(30px,5.7vw,68px);
+ font-weight:900;
+ letter-spacing:-2px;
+ line-height:1;
+ white-space:nowrap;
+ text-shadow:0 3px 20px rgba(0,0,0,.2);
+}
+
+.hero-logo .logo-grun{color:#39bb89}
+.hero-logo .logo-p{color:#55a5ef}
+.hero-logo .logo-m{color:#f39449}
+.hero-logo .rest{color:white}
+
+.hero h1{
+ font-size:clamp(26px,4vw,47px);
+ font-weight:900;
+ line-height:1.3;
+ letter-spacing:-1.5px;
+ margin:15px 0 22px;
+}
+
+.hero h1 span{color:#43c18f}
+
+.hero p{
+ max-width:720px;
+ margin:0 auto;
+ color:#d5dfda;
+ font-size:15px;
+ line-height:2;
+}
+
+.hero-buttons{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:13px;
+ margin-top:37px;
+}
+
+.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ padding:17px 28px;
+ border-radius:2px;
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:.8px;
+ transition:.3s;
+}
+
+.primary{
+ background:var(--green);
+ color:white;
+}
+
+.primary:hover{
+ background:#20a778;
+ transform:translateY(-4px);
+ box-shadow:0 12px 30px #168c6540;
+}
+
+.outline{
+ border:1px solid rgba(255,255,255,.55);
+ color:white;
+}
+
+.outline:hover{
+ background:white;
+ color:var(--dark);
+ transform:translateY(-4px);
+}
+
+.hero-small{
+ margin-top:48px;
+ color:#b8c9c0;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:3px;
+}
+
+/* COMMON SECTIONS */
+
+section{padding:110px 0}
+
+.heading{
+ text-align:center;
+ margin-bottom:58px;
+}
+
+.tag{
+ color:var(--green);
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:3px;
+}
+
+.heading h2{
+ font-size:clamp(29px,4vw,45px);
+ font-weight:900;
+ letter-spacing:-1.5px;
+ color:var(--dark);
+ margin:15px 0;
+}
+
+.heading p{
+ max-width:690px;
+ margin:auto;
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+}
+
+/* WHY */
+
+.why,.about{background:#fff}
+
+.grid3{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+
+.why-card{
+ padding:36px 30px;
+ background:#f8f8f4;
+ border:1px solid #eeeee8;
+ border-radius:3px;
+ transition:.35s;
+ position:relative;
+ overflow:hidden;
+}
+
+.why-card:before{
+ content:"";
+ position:absolute;
+ top:0;
+ left:0;
+ width:0;
+ height:4px;
+ background:var(--green);
+ transition:.35s;
+}
+
+.why-card:nth-child(3n + 2):before{background:var(--blue)}
+.why-card:nth-child(3n):before{background:var(--orange)}
+.why-card:hover:before{width:100%}
+
+.why-card:hover,.service:hover{
+ transform:translateY(-7px);
+ box-shadow:var(--shadow);
+}
+
+.ico{
+ width:52px;
+ height:52px;
+ display:grid;
+ place-items:center;
+ background:var(--green-light);
+ color:var(--green);
+ border-radius:2px;
+ font-size:24px;
+ font-weight:800;
+ margin-bottom:24px;
+}
+
+.why-card:nth-child(3n + 2) .ico{
+ background:#e9f1fb;
+ color:var(--blue);
+}
+
+.why-card:nth-child(3n) .ico{
+ background:#fbefe3;
+ color:var(--orange);
+}
+
+.why-card h3{
+ color:var(--dark);
+ font-size:16px;
+ margin-bottom:13px;
+ font-weight:900;
+}
+
+.why-card p,.service p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:2;
+}
+
+/* SERVICES */
+
+.services,.gallery{background:var(--paper)}
+
+.grid2{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:25px;
+}
+
+.service{
+ background:white;
+ border-radius:3px;
+ overflow:hidden;
+ border:1px solid #e8e8e1;
+ transition:.35s;
+}
+
+.service img{
+ width:100%;
+ height:275px;
+ object-fit:cover;
+ display:block;
+ transition:.6s;
+}
+
+.service:hover img{transform:scale(1.04)}
+
+.service-info{
+ padding:30px 32px 32px;
+ position:relative;
+}
+
+.service-info:before{
+ content:"";
+ position:absolute;
+ left:0;
+ top:30px;
+ bottom:30px;
+ width:4px;
+ background:var(--green);
+}
+
+.service:nth-child(2) .service-info:before{background:var(--blue)}
+.service:nth-child(3) .service-info:before{background:var(--orange)}
+.service:nth-child(4) .service-info:before{background:var(--green)}
+
+.service h3{
+ font-size:21px;
+ font-weight:900;
+ color:var(--dark);
+ margin-bottom:13px;
+}
+
+/* ABOUT */
+
+.about-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:70px;
+ align-items:center;
+}
+
+.about-image{position:relative}
+
+.about-image:before{
+ content:"";
+ position:absolute;
+ top:-17px;
+ left:-17px;
+ width:45%;
+ height:45%;
+ border-top:5px solid var(--green);
+ border-left:5px solid var(--green);
+ z-index:0;
+}
+
+.about-image:after{
+ content:"";
+ position:absolute;
+ bottom:-17px;
+ right:-17px;
+ width:35%;
+ height:35%;
+ border-bottom:5px solid var(--orange);
+ border-right:5px solid var(--orange);
+ z-index:0;
+}
+
+.about-image img{
+ position:relative;
+ z-index:1;
+ width:100%;
+ height:450px;
+ object-fit:cover;
+ display:block;
+}
+
+.about h2{
+ font-size:clamp(29px,4vw,44px);
+ line-height:1.25;
+ font-weight:900;
+ letter-spacing:-1.5px;
+ color:var(--dark);
+ margin:16px 0 24px;
+}
+
+.about p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+ margin-bottom:17px;
+}
+
+.about .btn{margin-top:13px}
+
+/* GALLERY */
+
+.gallery-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
+}
+
+.gallery-item{
+ height:275px;
+ overflow:hidden;
+ border-radius:2px;
+ position:relative;
+ background:#e4eae5;
+}
+
+.gallery-item:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(transparent,rgba(0,0,0,.22));
+ pointer-events:none;
+}
+
+.gallery-item img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+ transition:.6s;
+}
+
+.gallery-item:hover img{transform:scale(1.08)}
+
+/* CONTACT */
+
+.contact{
+ background:var(--dark);
+ color:white;
+ position:relative;
+ overflow:hidden;
+}
+
+.contact:before{
+ content:"";
+ position:absolute;
+ width:430px;
+ height:430px;
+ right:-180px;
+ top:-200px;
+ border:1px solid #ffffff16;
+ border-radius:50%;
+ box-shadow:0 0 0 65px #ffffff08,0 0 0 130px #ffffff05;
+}
+
+.contact .container{position:relative;z-index:1}
+.contact .heading h2{color:white}
+.contact .heading p{color:#b9c6c0}
+.contact .tag{color:#54c99b}
+
+.contact-grid{
+ display:grid;
+ grid-template-columns:.8fr 1.2fr;
+ gap:45px;
+ align-items:start;
+}
+
+.contact-info h3{
+ font-size:27px;
+ font-weight:900;
+ margin-bottom:20px;
+}
+
+.contact-info>p{
+ color:#bdcdc3;
+ font-size:13px;
+ line-height:2;
+ margin-bottom:30px;
+}
+
+.line{
+ padding:20px;
+ margin-bottom:13px;
+ border:1px solid #ffffff20;
+ background:#ffffff08;
+ border-radius:2px;
+ transition:.25s;
+}
+
+.line:hover{
+ border-color:var(--green);
+ transform:translateX(4px);
+}
+
+.line small{
+ display:block;
+ color:#60c99d;
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:2px;
+ margin-bottom:10px;
+}
+
+.line a,.line span{
+ color:white;
+ font-size:13px;
+ word-break:break-word;
+}
+
+form{
+ background:#fff;
+ color:var(--ink);
+ padding:36px;
+ border-radius:3px;
+ box-shadow:0 20px 55px #00000020;
+}
+
+form h3{
+ font-size:23px;
+ font-weight:900;
+ color:var(--dark);
+ margin-bottom:9px;
+}
+
+.sub{
+ color:var(--muted);
+ font-size:11px;
+ margin-bottom:25px;
+}
+
+.row{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+
+.field{margin-bottom:17px}
+
+.field label{
+ display:block;
+ font-size:11px;
+ font-weight:900;
+ color:var(--dark);
+ margin-bottom:9px;
+}
+
+.field input,.field textarea,.field select{
+ width:100%;
+ padding:15px;
+ border:1px solid #e0e5df;
+ background:#f8f9f6;
+ border-radius:2px;
+ outline:none;
+ color:var(--ink);
+ font-size:12px;
+ transition:.2s;
+}
+
+.field input:focus,.field textarea:focus,.field select:focus{
+ border-color:var(--green);
+ background:white;
+ box-shadow:0 0 0 3px #168c6510;
+}
+
+.field textarea{
+ min-height:125px;
+ resize:vertical;
+}
+
+.consent{
+ display:flex;
+ align-items:flex-start;
+ gap:10px;
+ color:var(--muted);
+ font-size:10px;
+ line-height:1.8;
+ margin:18px 0;
+}
+
+.consent input{
+ margin-top:3px;
+ accent-color:var(--green);
+}
+
+.submit{
+ width:100%;
+ padding:18px;
+ border:0;
+ border-radius:2px;
+ background:var(--green);
+ color:white;
+ font-weight:900;
+ font-size:11px;
+ letter-spacing:1px;
+ cursor:pointer;
+ transition:.25s;
+}
+
+.submit:hover{background:var(--green-dark)}
+.submit:disabled{opacity:.6;cursor:wait}
+
+.honeypot{
+ position:absolute;
+ left:-9999px;
+}
+
+.form-message{
+ display:none;
+ padding:15px;
+ margin-bottom:18px;
+ border-radius:3px;
+ font-size:12px;
+ line-height:1.7;
+}
+
+.form-message.success{
+ display:block;
+ background:#e7f8ed;
+ color:#176b35;
+ border:1px solid #b8e6c6;
+}
+
+.form-message.error{
+ display:block;
+ background:#fff0f0;
+ color:#a32121;
+ border:1px solid #f0c2c2;
+}
+
+/* FOOTER */
+
+footer{
+ background:#10191e;
+ padding:42px 0;
+ text-align:center;
+ color:#9eafa5;
+ font-size:11px;
+ line-height:2.2;
+}
+
+footer strong{
+ color:white;
+ font-size:16px;
+ letter-spacing:1px;
+}
+
+/* ANIMATIONS */
+
+.reveal,.left,.right{
+ opacity:0;
+ transition:opacity .8s,transform .8s;
+}
+
+.reveal{transform:translateY(35px)}
+.left{transform:translateX(-40px)}
+.right{transform:translateX(40px)}
+
+.visible{
+ opacity:1;
+ transform:translate(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+ .nav-links{gap:15px}
+ .nav-links a{font-size:11px}
+ .nav-logo .logo-text{font-size:21px}
+ .nav-logo .logo-mark{width:33px;height:33px}
+}
+
+@media(max-width:850px){
+ .menu-btn{display:block}
+
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:88px;
+  left:0;
+  width:100%;
+  padding:28px;
+  background:var(--paper);
+  flex-direction:column;
+  gap:23px;
+  box-shadow:0 15px 25px #00000012;
+ }
+
+ .nav-links.open{display:flex}
+ .nav-links a{font-size:13px}
+ .grid3{grid-template-columns:repeat(2,1fr)}
+ .contact-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:600px){
+ section{padding:78px 0}
+
+ nav{min-height:75px}
+ .nav-links{top:75px}
+
+ .nav-logo .logo-text{
+  font-size:19px;
+  letter-spacing:-.8px;
+ }
+
+ .nav-logo{gap:7px}
+
+ .nav-logo .logo-mark{
+  width:29px;
+  height:29px;
+  border-width:2px;
+ }
+
+ .hero{
+  min-height:700px;
+  padding:125px 0 70px;
+ }
+
+ .hero:after{left:5%;height:100px}
+
+ .brand-lockup{
+  min-height:75px;
+  margin-bottom:23px;
+  gap:8px;
+ }
+
+ .hero-logo{
+  font-size:clamp(25px,6.8vw,43px);
+  letter-spacing:-1px;
+ }
+
+ .brand-mark{
+  width:44px;
+  height:44px;
+  border-width:3px;
+ }
+
+ .hero h1{font-size:26px}
+
+ .hero p{
+  font-size:13px;
+  line-height:1.9;
+ }
+
+ .hero-small{
+  font-size:9px;
+  letter-spacing:1.5px;
+  line-height:2;
+ }
+
+ .hero-buttons{gap:10px}
+
+ .btn{
+  padding:15px 18px;
+  font-size:10px;
+ }
+
+ .grid3,.grid2,.gallery-grid,.about-grid,.row{
+  grid-template-columns:1fr;
+ }
+
+ .why-card{padding:28px 23px}
+ .service img{height:225px}
+ .about-grid{gap:35px}
+ .about-image img{height:300px}
+ .gallery-item{height:240px}
+ form{padding:23px}
+ .contact-grid{gap:30px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ #introScreen{display:none!important}
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
+}
+
+/* GALERIA ZDJEC */
+.gallery-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:-20px 0 35px}
+.filter-btn{border:1px solid #dfe4df;background:#fff;color:var(--dark);padding:12px 17px;border-radius:2px;font-size:11px;font-weight:800;cursor:pointer;transition:.2s}
+.filter-btn:hover,.filter-btn.active{background:var(--dark);border-color:var(--dark);color:#fff}
+.gallery-count{text-align:center;color:var(--muted);font-size:11px;margin:-18px 0 25px}
+.gallery-item{height:275px;overflow:hidden;border-radius:3px;position:relative;background:#e4eae5;border:0;padding:0;cursor:pointer}
+.gallery-item:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.2));pointer-events:none}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}
+.gallery-item:hover img{transform:scale(1.07)}
+.gallery-item span{position:absolute;z-index:1;left:13px;bottom:12px;color:#fff;font-size:10px;font-weight:800;text-shadow:0 1px 5px #000}
+.lightbox{position:fixed;inset:0;z-index:10000;background:rgba(5,10,14,.95);display:none;align-items:center;justify-content:center;padding:70px 80px 55px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1100px,100%);max-height:100%;object-fit:contain}
+.lightbox-close,.lightbox-prev,.lightbox-next{position:absolute;border:1px solid #ffffff50;background:#ffffff14;color:#fff;width:48px;height:48px;border-radius:50%;font-size:27px;cursor:pointer;display:grid;place-items:center}
+.lightbox-close{top:22px;right:25px}.lightbox-prev{left:22px;top:50%;transform:translateY(-50%)}.lightbox-next{right:22px;top:50%;transform:translateY(-50%)}
+.lightbox-caption{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#fff;font-size:12px}
+@media(max-width:600px){.gallery-item{height:240px}.lightbox{padding:65px 12px 55px}.lightbox-prev{left:8px}.lightbox-next{right:8px}}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO LOGO -->
+
+<div id="introScreen" aria-label="GRUNPROFMONTAGE">
+ <div id="introBrand">
+  <span id="introName">
+   <span class="grun">G</span><span class="rest">run</span><span class="p">P</span><span class="rest">rof</span><span class="m">M</span><span class="rest">ontage</span>
+  </span>
+
+  <span id="introMark" aria-hidden="true">
+   <svg viewBox="0 0 40 40">
+    <path d="M5 21 L15 31 L34 7"/>
+   </svg>
+  </span>
+ </div>
+</div>
+
+<!-- HEADER -->
+
+<header>
+<nav class="container">
+
+ <a class="logo nav-logo" href="#home" aria-label="GRUNPROFMONTAGE">
+
+  <span class="logo-mark">
+   <svg viewBox="0 0 40 40">
+    <path d="M5 21 L15 31 L34 7"/>
+   </svg>
+  </span>
+
+  <span class="logo-text">
+   <span class="logo-grun">G</span><span>run</span><span class="logo-p">P</span><span>rof</span><span class="logo-m">M</span><span>ontage</span>
+  </span>
+
+ </a>
+
+ <button class="menu-btn" id="menuBtn" aria-label="Otwórz menu" aria-expanded="false">☰</button>
+
+ <div class="nav-links" id="navLinks">
+  <a href="#home">Start</a>
+  <a href="#why">Dlaczego my?</a>
+  <a href="#services">Usługi</a>
+  <a href="#about">O nas</a>
+  <a href="#gallery">Galeria</a>
+  <a class="nav-contact" href="#contact">Kontakt</a>
+ </div>
+
+</nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+ <div class="hero-content">
+
+  <div class="brand-lockup" id="brandTarget">
+
+   <div class="logo" style="gap:12px">
+
+    <span class="logo-mark brand-mark">
+     <svg viewBox="0 0 40 40">
+      <path d="M5 21 L15 31 L34 7"/>
+     </svg>
+    </span>
+
+    <span class="hero-logo">
+     <span class="logo-grun">G</span><span class="rest">run</span><span class="logo-p">P</span><span class="rest">rof</span><span class="logo-m">M</span><span class="rest">ontage</span>
+    </span>
+
+   </div>
+
+  </div>
+
+  <h1>JAKOŚĆ, KTÓRA <span>MA ZNACZENIE.</span></h1>
+
+  <p>
+   Szukasz solidnego wykonawcy? Stawiamy na profesjonalne podejście,
+   dokładność i rozwiązania dopasowane do Twoich potrzeb.
+   Poznaj ofertę GRUNPROFMONTAGE.
+  </p>
+
+  <div class="hero-buttons">
+   <a href="#services" class="btn primary">POZNAJ NASZE USŁUGI</a>
+   <a href="#contact" class="btn outline">WYŚLIJ ZAPYTANIE</a>
+  </div>
+
+  <div class="hero-small">
+   MONTAŻ • DOSTAWA • HYDRAULIKA • MEBLE
+  </div>
+
+ </div>
+
+</section>
+
+<!-- WHY US -->
+
+<section class="why" id="why">
+<div class="container">
+
+ <div class="heading reveal">
+  <span class="tag">NASZE ATUTY</span>
+  <h2>Dlaczego warto wybrać nas?</h2>
+  <p>Dobra współpraca zaczyna się od zrozumienia potrzeb. Stawiamy na jasną komunikację i staranne wykonanie.</p>
+ </div>
+
+ <div class="grid3">
+
+  <article class="why-card reveal">
+   <div class="ico">✓</div>
+   <h3>Indywidualne podejście</h3>
+   <p>Każde zlecenie traktujemy indywidualnie i dopasowujemy zakres usług do potrzeb klienta.</p>
+  </article>
+
+  <article class="why-card reveal">
+   <div class="ico">◆</div>
+   <h3>Dokładność</h3>
+   <p>Zwracamy uwagę na szczegóły i jakość wykonywanych prac.</p>
+  </article>
+
+  <article class="why-card reveal">
+   <div class="ico">↗</div>
+   <h3>Kompleksowa oferta</h3>
+   <p>Montaż, dostawa, hydraulika i składanie mebli w jednym miejscu.</p>
+  </article>
+
+  <article class="why-card reveal">
+   <div class="ico">◎</div>
+   <h3>Jasna komunikacja</h3>
+   <p>Ustalamy szczegóły zlecenia i informujemy o zakresie prac.</p>
+  </article>
+
+  <article class="why-card reveal">
+   <div class="ico">⌂</div>
+   <h3>Rzeszów i okolice</h3>
+   <p>Zapraszamy do kontaktu w sprawie realizacji usług w regionie.</p>
+  </article>
+
+  <article class="why-card reveal">
+   <div class="ico">✦</div>
+   <h3>Zaangażowanie</h3>
+   <p>Zależy nam na dobrym kontakcie i satysfakcji klienta.</p>
+  </article>
+
+ </div>
+</div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+<div class="container">
+
+ <div class="heading reveal">
+  <span class="tag">CO OFERUJEMY</span>
+  <h2>Nasze usługi</h2>
+  <p>Poznaj zakres usług GRUNPROFMONTAGE. Skontaktuj się z nami, aby omówić swój projekt.</p>
+ </div>
+
+ <div class="grid2">
+
+  <article class="service left">
+   <img src="assets/gallery/montaz-mebli-wyposazenia/photo_96_2026-12-24_14-19-02.jpg" alt="Prace montażowe">
+   <div class="service-info">
+    <h3>Montaż</h3>
+    <p>Usługi montażowe i instalacyjne. Dbamy o staranne wykonanie oraz dopasowanie prac do zlecenia.</p>
+   </div>
+  </article>
+
+  <article class="service right">
+   <img src="assets/gallery/kontenery-prace-rozne/photo_35_2026-12-24_14-19-02.jpg" alt="Transport i dostawa">
+   <div class="service-info">
+    <h3>Dostawa towaru</h3>
+    <p>Dostarczanie towarów pod wskazany adres. Skontaktuj się z nami, aby ustalić szczegóły transportu.</p>
+   </div>
+  </article>
+
+  <article class="service left">
+   <img src="assets/gallery/hydraulika-lazienki/photo_4_2026-12-24_14-19-02.jpg" alt="Hydraulika">
+   <div class="service-info">
+    <h3>Hydraulika</h3>
+    <p>Usługi związane z hydrauliką i wyposażeniem hydraulicznym. Zakres prac ustalamy indywidualnie.</p>
+   </div>
+  </article>
+
+  <article class="service right">
+   <img src="assets/gallery/meble-kuchenne/photo_22_2026-12-24_14-19-02.jpg" alt="Składanie mebli">
+   <div class="service-info">
+    <h3>Składanie mebli</h3>
+    <p>Składanie i montaż mebli. Pomagamy w przygotowaniu funkcjonalnej przestrzeni.</p>
+   </div>
+  </article>
+
+ </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+<div class="container about-grid">
+
+ <div class="about-image left">
+  <img src="assets/gallery/oswietlenie-wykonczenia/photo_75_2026-12-24_14-19-02.jpg" alt="Prace i realizacje">
+ </div>
+
+ <div class="right">
+  <span class="tag">KIM JESTEŚMY?</span>
+
+  <h2>Solidne podejście. Konkretne rozwiązania.</h2>
+
+  <p>GRUNPROFMONTAGE oferuje usługi skierowane do osób i firm, które szukają pomocy w zakresie montażu, dostawy towarów, hydrauliki oraz składania mebli.</p>
+
+  <p>Każdy projekt ma swoje wymagania. Dlatego najpierw poznajemy potrzeby klienta, a następnie ustalamy szczegóły współpracy.</p>
+
+  <p>Działamy w Rzeszowie i okolicach. Zapraszamy do kontaktu i przedstawienia swojego zlecenia.</p>
+
+  <a href="#contact" class="btn primary">POROZMAWIAJMY O TWOIM ZLECENIU</a>
+ </div>
+
+</div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+<div class="container">
+ <div class="heading reveal">
+  <span class="tag">NASZA PRACA</span>
+  <h2>Galeria realizacji</h2>
+  <p>Wybierz kategorię i obejrzyj zdjęcia naszych realizacji.</p>
+ </div>
+ <div class="gallery-tools" id="galleryFilters" aria-label="Kategorie galerii"></div>
+ <div class="gallery-count" id="galleryCount" aria-live="polite"></div>
+ <div class="gallery-grid" id="galleryGrid"></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+<div class="container">
+
+ <div class="heading reveal">
+  <span class="tag">SKONTAKTUJ SIĘ Z NAMI</span>
+  <h2>Opowiedz nam o swoim zleceniu.</h2>
+  <p>Wypełnij formularz, opisz czego potrzebujesz i prześlij zapytanie. Skontaktujemy się z Tobą.</p>
+ </div>
+
+ <div class="contact-grid">
+
+  <div class="contact-info left">
+
+   <h3>Porozmawiajmy!</h3>
+
+   <p>Masz pytania dotyczące usług? Chcesz ustalić szczegóły współpracy? Napisz lub zadzwoń.</p>
+
+   <div class="line">
+    <small>TELEFON</small>
+    <a href="tel:+48575808623">+48 575 808 623</a>
+   </div>
+
+   <div class="line">
+    <small>ADRES E-MAIL</small>
+    <a href="mailto:tw1ks22010222@gmail.com">tw1ks22010222@gmail.com</a>
+   </div>
+
+   <div class="line">
+    <small>LOKALIZACJA</small>
+    <span>Rzeszów, Polska</span>
+   </div>
+
+  </div>
+
+  <form id="contactForm" action="https://formsubmit.co/ajax/tw1ks22010222@gmail.com" method="POST" class="right">
+
+   <h3>Formularz kontaktowy</h3>
+   <p class="sub">Wypełnij pola poniżej. Pola oznaczone * są wymagane.</p>
+
+   <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+
+   <input type="hidden" name="_subject" value="Nowe zapytanie - GRUNPROFMONTAGE">
+   <input type="hidden" name="_template" value="table">
+   <input type="hidden" name="_captcha" value="false">
+
+   <div class="row">
+
+    <div class="field">
+     <label for="name">Imię i nazwisko *</label>
+     <input id="name" name="name" type="text" maxlength="100" placeholder="Jan Kowalski" required>
+    </div>
+
+    <div class="field">
+     <label for="phone">Numer telefonu *</label>
+     <input id="phone" name="phone" type="tel" maxlength="30" placeholder="+48 000 000 000" required>
+    </div>
+
+   </div>
+
+   <div class="field">
+    <label for="email">Adres e-mail *</label>
+    <input id="email" name="email" type="email" maxlength="150" placeholder="twoj@email.com" required>
+   </div>
+
+   <div class="field">
+    <label for="service">Rodzaj usługi</label>
+    <select id="service" name="service">
+     <option>Montaż</option>
+     <option>Dostawa towaru</option>
+     <option>Hydraulika</option>
+     <option>Składanie mebli</option>
+     <option>Inne</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label for="message">Opisz, czego potrzebujesz *</label>
+    <textarea id="message" name="message" maxlength="3000" placeholder="Opisz krótko swoje zlecenie..." required></textarea>
+   </div>
+
+   <div class="honeypot" aria-hidden="true">
+    <label for="website">Nie wypełniaj tego pola</label>
+    <input id="website" type="text" name="_honey" tabindex="-1" autocomplete="off">
+   </div>
+
+   <label class="consent">
+    <input type="checkbox" name="zgoda_na_przetwarzanie_danych" value="Tak" required>
+    <span>Wyrażam zgodę na przetwarzanie podanych danych w celu obsługi mojego zapytania. *</span>
+   </label>
+
+   <button class="submit" id="submitButton" type="submit">WYŚLIJ ZAPYTANIE →</button>
+
+  </form>
+
+ </div>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+ <strong>GRUNPROFMONTAGE</strong>
+ <p>Profesjonalne usługi montażowe i nie tylko.</p>
+ <p>Rzeszów, Polska</p>
+ <p>© <span id="year"></span> GRUNPROFMONTAGE. Wszelkie prawa zastrzeżone.</p>
+</div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd zdjęcia">
+<button class="lightbox-close" id="lightboxClose" aria-label="Zamknij">×</button>
+<button class="lightbox-prev" id="lightboxPrev" aria-label="Poprzednie zdjęcie">‹</button>
+<img id="lightboxImage" alt="">
+<button class="lightbox-next" id="lightboxNext" aria-label="Następne zdjęcie">›</button>
+<div class="lightbox-caption"><span id="lightboxTitle"></span> · <span id="lightboxCounter"></span></div>
+</div>
+
+<script>
+
+
+/* GALERIA: FILTRY, PODGLAD I PRZEWIJANIE */
+const galleryData = [{"src": "assets/gallery/meble-kuchenne/photo_6_2026-12-24_14-19-17.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_11_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_12_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_13_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_14_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_15_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_16_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_17_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_19_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_21_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_22_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_23_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_24_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_25_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_26_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_27_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_28_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_29_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/meble-kuchenne/photo_30_2026-12-24_14-19-02.jpg", "category": "Meble kuchenne", "alt": "Meble kuchenne"}, {"src": "assets/gallery/kuchnie-profesjonalne/photo_1_2026-12-24_14-19-17.jpg", "category": "Kuchnie profesjonalne", "alt": "Kuchnie profesjonalne"}, {"src": "assets/gallery/kuchnie-profesjonalne/photo_2_2026-12-24_14-19-02.jpg", "category": "Kuchnie profesjonalne", "alt": "Kuchnie profesjonalne"}, {"src": "assets/gallery/kuchnie-profesjonalne/photo_2_2026-12-24_14-19-17.jpg", "category": "Kuchnie profesjonalne", "alt": "Kuchnie profesjonalne"}, {"src": "assets/gallery/kuchnie-profesjonalne/photo_5_2026-12-24_14-19-17.jpg", "category": "Kuchnie profesjonalne", "alt": "Kuchnie profesjonalne"}, {"src": "assets/gallery/kuchnie-profesjonalne/photo_9_2026-12-24_14-19-17.jpg", "category": "Kuchnie profesjonalne", "alt": "Kuchnie profesjonalne"}, {"src": "assets/gallery/kuchnie-profesjonalne/photo_20_2026-12-24_14-19-02.jpg", "category": "Kuchnie profesjonalne", "alt": "Kuchnie profesjonalne"}, {"src": "assets/gallery/kuchnie-profesjonalne/photo_3_2026-12-24_14-19-02.jpg", "category": "Kuchnie profesjonalne", "alt": "Kuchnie profesjonalne"}, {"src": "assets/gallery/hydraulika-lazienki/photo_1_2026-12-24_14-19-02.jpg", "category": "Hydraulika i łazienki", "alt": "Hydraulika i łazienki"}, {"src": "assets/gallery/hydraulika-lazienki/photo_4_2026-12-24_14-19-02.jpg", "category": "Hydraulika i łazienki", "alt": "Hydraulika i łazienki"}, {"src": "assets/gallery/hydraulika-lazienki/photo_4_2026-12-24_14-19-17.jpg", "category": "Hydraulika i łazienki", "alt": "Hydraulika i łazienki"}, {"src": "assets/gallery/hydraulika-lazienki/photo_5_2026-12-24_14-19-02.jpg", "category": "Hydraulika i łazienki", "alt": "Hydraulika i łazienki"}, {"src": "assets/gallery/hydraulika-lazienki/photo_7_2026-12-24_14-19-02.jpg", "category": "Hydraulika i łazienki", "alt": "Hydraulika i łazienki"}, {"src": "assets/gallery/hydraulika-lazienki/photo_7_2026-12-24_14-19-17.jpg", "category": "Hydraulika i łazienki", "alt": "Hydraulika i łazienki"}, {"src": "assets/gallery/hydraulika-lazienki/photo_8_2026-12-24_14-19-17.jpg", "category": "Hydraulika i łazienki", "alt": "Hydraulika i łazienki"}, {"src": "assets/gallery/hydraulika-lazienki/photo_10_2026-12-24_14-19-17.jpg", "category": "Hydraulika i łazienki", "alt": "Hydraulika i łazienki"}, {"src": "assets/gallery/hydraulika-lazienki/photo_3_2026-12-24_14-19-17.jpg", "category": "Hydraulika i łazienki", "alt": "Hydraulika i łazienki"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_8_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_47_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_48_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_49_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_50_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_51_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_52_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_53_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_54_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_55_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_56_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_57_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_58_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_59_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_60_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_61_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_62_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_63_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_64_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_65_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_66_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_67_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_68_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_70_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_71_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_72_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_78_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_79_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_80_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_81_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_86_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_87_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_88_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_89_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_90_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_91_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_92_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_93_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_94_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_95_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_96_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_97_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_98_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_99_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/montaz-mebli-wyposazenia/photo_100_2026-12-24_14-19-02.jpg", "category": "Montaż mebli i wyposażenia", "alt": "Montaż mebli i wyposażenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_37_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_38_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_39_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_40_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_41_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_42_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_43_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_44_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_45_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_46_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_69_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_73_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_74_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_75_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_76_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_77_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_83_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_84_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/oswietlenie-wykonczenia/photo_85_2026-12-24_14-19-02.jpg", "category": "Oświetlenie i wykończenia", "alt": "Oświetlenie i wykończenia"}, {"src": "assets/gallery/kontenery-prace-rozne/photo_31_2026-12-24_14-19-02.jpg", "category": "Kontenery i prace różne", "alt": "Kontenery i prace różne"}, {"src": "assets/gallery/kontenery-prace-rozne/photo_32_2026-12-24_14-19-02.jpg", "category": "Kontenery i prace różne", "alt": "Kontenery i prace różne"}, {"src": "assets/gallery/kontenery-prace-rozne/photo_33_2026-12-24_14-19-02.jpg", "category": "Kontenery i prace różne", "alt": "Kontenery i prace różne"}, {"src": "assets/gallery/kontenery-prace-rozne/photo_34_2026-12-24_14-19-02.jpg", "category": "Kontenery i prace różne", "alt": "Kontenery i prace różne"}, {"src": "assets/gallery/kontenery-prace-rozne/photo_35_2026-12-24_14-19-02.jpg", "category": "Kontenery i prace różne", "alt": "Kontenery i prace różne"}, {"src": "assets/gallery/kontenery-prace-rozne/photo_36_2026-12-24_14-19-02.jpg", "category": "Kontenery i prace różne", "alt": "Kontenery i prace różne"}, {"src": "assets/gallery/kontenery-prace-rozne/photo_9_2026-12-24_14-19-02.jpg", "category": "Kontenery i prace różne", "alt": "Kontenery i prace różne"}, {"src": "assets/gallery/kontenery-prace-rozne/photo_10_2026-12-24_14-19-02.jpg", "category": "Kontenery i prace różne", "alt": "Kontenery i prace różne"}, {"src": "assets/gallery/kontenery-prace-rozne/photo_6_2026-12-24_14-19-02.jpg", "category": "Kontenery i prace różne", "alt": "Kontenery i prace różne"}, {"src": "assets/gallery/kontenery-prace-rozne/photo_18_2026-12-24_14-19-02.jpg", "category": "Kontenery i prace różne", "alt": "Kontenery i prace różne"}, {"src": "assets/gallery/kontenery-prace-rozne/photo_82_2026-12-24_14-19-02.jpg", "category": "Kontenery i prace różne", "alt": "Kontenery i prace różne"}];
+const categories = ["Wszystkie", ...new Set(galleryData.map(item => item.category))];
+const filters = document.getElementById("galleryFilters");
+const grid = document.getElementById("galleryGrid");
+const count = document.getElementById("galleryCount");
+let activeCategory = "Wszystkie", visibleItems = [], currentIndex = 0;
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxTitle = document.getElementById("lightboxTitle");
+const lightboxCounter = document.getElementById("lightboxCounter");
+function renderGallery(){
+ filters.innerHTML = "";
+ categories.forEach(category => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "filter-btn" + (category === activeCategory ? " active" : "");
+  button.textContent = category === "Wszystkie" ? `Wszystkie (${galleryData.length})` : `${category} (${galleryData.filter(x => x.category === category).length})`;
+  button.addEventListener("click", () => { activeCategory = category; renderGallery(); });
+  filters.appendChild(button);
+ });
+ visibleItems = activeCategory === "Wszystkie" ? galleryData : galleryData.filter(x => x.category === activeCategory);
+ count.textContent = `Wyświetlono ${visibleItems.length} zdjęć`;
+ grid.innerHTML = "";
+ visibleItems.forEach((item,index) => {
+  const button = document.createElement("button"); button.type = "button"; button.className = "gallery-item";
+  const image = document.createElement("img"); image.src = item.src; image.alt = item.alt; image.loading = "lazy"; image.decoding = "async";
+  const label = document.createElement("span"); label.textContent = item.category;
+  button.append(image,label); button.addEventListener("click",() => openLightbox(index)); grid.appendChild(button);
+ });
+}
+function showLightboxImage(){const item=visibleItems[currentIndex];lightboxImage.src=item.src;lightboxImage.alt=item.alt;lightboxTitle.textContent=item.category;lightboxCounter.textContent=`${currentIndex+1} / ${visibleItems.length}`;}
+function openLightbox(index){currentIndex=index;showLightboxImage();lightbox.classList.add("open");document.body.style.overflow="hidden";}
+function closeLightbox(){lightbox.classList.remove("open");document.body.style.overflow="";lightboxImage.src="";}
+function moveLightbox(direction){currentIndex=(currentIndex+direction+visibleItems.length)%visibleItems.length;showLightboxImage();}
+document.getElementById("lightboxClose").addEventListener("click",closeLightbox);
+document.getElementById("lightboxPrev").addEventListener("click",()=>moveLightbox(-1));
+document.getElementById("lightboxNext").addEventListener("click",()=>moveLightbox(1));
+lightbox.addEventListener("click",event=>{if(event.target===lightbox)closeLightbox();});
+document.addEventListener("keydown",event=>{if(!lightbox.classList.contains("open"))return;if(event.key==="Escape")closeLightbox();if(event.key==="ArrowLeft")moveLightbox(-1);if(event.key==="ArrowRight")moveLightbox(1);});
+let touchStartX=0;
+lightbox.addEventListener("touchstart",event=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
+lightbox.addEventListener("touchend",event=>{const delta=event.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>45)moveLightbox(delta<0?1:-1);},{passive:true});
+renderGallery();
+
+/* INTRO ANIMATION */
+
+(() => {
+
+ const screen = document.getElementById("introScreen");
+ const introBrand = document.getElementById("introBrand");
+ const introMark = document.getElementById("introMark");
+ const target = document.getElementById("brandTarget");
+
+ if(!screen || !introBrand || !introMark || !target){
+  target?.classList.add("logo-ready");
+  screen?.remove();
+  return;
+ }
+
+ const finish = () => {
+  target.classList.add("logo-ready");
+  screen.classList.add("leaving");
+
+  setTimeout(() => {
+   screen.remove();
+  },1000);
+ };
+
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  finish();
+  return;
+ }
+
+ const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
+
+ (async() => {
+
+  await wait(650);
+
+  introBrand.classList.add("colors");
+
+  await wait(1150);
+
+  introMark.classList.add("show");
+
+  await wait(1200);
+
+  await document.fonts.ready;
+
+  const startRect = introBrand.getBoundingClientRect();
+
+  const heroLogo = target.querySelector(".hero-logo");
+  const heroMark = target.querySelector(".brand-mark");
+
+  if(!heroLogo || !heroMark){
+   finish();
+   return;
+  }
+
+  const textRect = heroLogo.getBoundingClientRect();
+  const markRect = heroMark.getBoundingClientRect();
+
+  const targetLeft = Math.min(textRect.left,markRect.left);
+  const targetTop = Math.min(textRect.top,markRect.top);
+
+  const targetWidth = Math.max(textRect.right,markRect.right)-targetLeft;
+  const targetHeight = Math.max(textRect.bottom,markRect.bottom)-targetTop;
+
+  const dx = targetLeft-startRect.left;
+  const dy = targetTop-startRect.top;
+
+  const scaleX = targetWidth/startRect.width;
+  const scaleY = targetHeight/startRect.height;
+
+  const movement = introBrand.animate([
+   {transform:"translate(0px,0px) scale(1)"},
+   {transform:`translate(${dx}px,${dy}px) scale(${scaleX},${scaleY})`}
+  ],{
+   duration:1550,
+   easing:"cubic-bezier(.2,.72,.22,1)",
+   fill:"forwards"
+  });
+
+  await movement.finished;
+
+  finish();
+
+ })().catch(() => finish());
+
+})();
+
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",() => {
+
+ const open = navLinks.classList.toggle("open");
+
+ menuBtn.setAttribute("aria-expanded",open);
+ menuBtn.textContent = open ? "✕" : "☰";
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(a => {
+
+ a.addEventListener("click",() => {
+
+  navLinks.classList.remove("open");
+
+  menuBtn.setAttribute("aria-expanded","false");
+  menuBtn.textContent = "☰";
+
+ });
+
+});
+
+/* SCROLL ANIMATIONS */
+
+const observer = new IntersectionObserver(entries => {
+
+ entries.forEach(e => {
+
+  if(e.isIntersecting){
+
+   e.target.classList.add("visible");
+   observer.unobserve(e.target);
+
+  }
+
+ });
+
+},{threshold:.12});
+
+document.querySelectorAll(".reveal,.left,.right").forEach(el => {
+ observer.observe(el);
+});
+
+/* CURRENT YEAR */
+
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+
+/* CONTACT FORM */
+
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+const submitButton = document.getElementById("submitButton");
+
+contactForm.addEventListener("submit",async function(event){
+
+ event.preventDefault();
+
+ if(!contactForm.reportValidity()){
+  return;
+ }
+
+ submitButton.disabled = true;
+ submitButton.textContent = "WYSYŁANIE...";
+
+ formMessage.className = "form-message";
+ formMessage.textContent = "";
+
+ const startTime = Date.now();
+
+ try{
+
+  const response = await fetch(contactForm.action,{
+   method:"POST",
+   body:new FormData(contactForm),
+   headers:{"Accept":"application/json"}
+  });
+
+  const result = await response.json();
+
+  const elapsed = Date.now()-startTime;
+  const remaining = Math.max(0,5000-elapsed);
+
+  await new Promise(resolve => setTimeout(resolve,remaining));
+
+  if(response.ok && result.success){
+
+   formMessage.className = "form-message success";
+   formMessage.textContent =
+    "Dziękujemy! Twoja wiadomość została wysłana. Skontaktujemy się z Tobą.";
+
+   contactForm.reset();
+
+  }else{
+
+   throw new Error(result.message || "Sending failed");
+
+  }
+
+ }catch(error){
+
+  const elapsed = Date.now()-startTime;
+  const remaining = Math.max(0,5000-elapsed);
+
+  await new Promise(resolve => setTimeout(resolve,remaining));
+
+  formMessage.className = "form-message error";
+  formMessage.textContent =
+   "Wystąpił problem z wysłaniem wiadomości. Sprawdź połączenie i spróbuj ponownie.";
+
+  console.error("FormSubmit error:",error);
+
+ }finally{
+
+  submitButton.disabled = false;
+  submitButton.textContent = "WYŚLIJ ZAPYTANIE →";
+
+ }
+
+});
+
+</script>
+
+</body>
+</html>
